@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de llamada · BuzzBlend · Setters · Closer Search</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#060606; --void-soft:#0F0F0F; --void-card:#131313; --void-card2:#191919;
+    --line:#242220;
+    --gold:#C9A84C; --gold-soft:#C9A96E; --gold-dim:#8E763A; --gold-glow:rgba(201,168,76,.10);
+    --teal:#4ABFA3; --teal-glow:rgba(74,191,163,.10); --teal-dim:rgba(74,191,163,.3);
+    --red:#D97B6B; --red-glow:rgba(217,91,91,.09); --red-dim:rgba(217,91,91,.3);
+    --ink:#EDE7D8; --ink-dim:#B4AC98; --ink-faint:#807A6C;
+    --radius:8px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--void); color:var(--ink); font-family:'DM Sans',sans-serif; font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased; padding-bottom:64px;}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif; color:var(--ink); margin:0 0 .3em; font-weight:600; line-height:1.2;}
+  a{color:var(--gold);}
+  button{font-family:'DM Sans',sans-serif;}
+  label{font-size:.78rem; color:var(--ink-faint); display:block; margin-bottom:4px;}
+  input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],input[type=datetime-local],select,textarea{
+    width:100%; background:var(--void-card); border:1px solid var(--line); color:var(--ink);
+    border-radius:6px; padding:9px 11px; font-size:.86rem; font-family:'DM Sans',sans-serif;
+  }
+  input:focus,select:focus,textarea:focus{outline:1px solid var(--gold-dim);}
+
+  header.top{position:sticky; top:0; z-index:50; background:var(--void-soft); border-bottom:1px solid var(--gold-dim);}
+  .brandbar{display:flex; align-items:center; justify-content:space-between; padding:12px 22px; flex-wrap:wrap; gap:10px;}
+  .brandmark{display:flex; align-items:center; gap:10px;}
+  .brandmark svg{width:30px; height:30px;}
+  .brand-name{font-family:'Cinzel',serif; font-weight:600; font-size:.95rem; color:#fff; letter-spacing:.05em;}
+  .brand-name .search{color:var(--gold);}
+  .brand-title{font-size:.78rem; color:var(--ink-dim); margin-top:1px;}
+  .leadname-box{display:flex; align-items:center; gap:8px; font-size:.78rem; color:var(--ink-faint);}
+  .leadname-box input{width:170px;}
+
+  .tabs{display:flex; gap:4px; padding:0 22px; overflow-x:auto; background:#000; border-bottom:1px solid var(--line);}
+  .tabbtn{background:none; border:none; color:var(--ink-faint); padding:12px 14px; font-size:.82rem; cursor:pointer; white-space:nowrap; border-bottom:2px solid transparent;}
+  .tabbtn.active{color:var(--gold); border-bottom-color:var(--gold);}
+  .tabbtn:hover{color:var(--gold-soft);}
+
+  main{max-width:920px; margin:0 auto; padding:32px 22px 40px;}
+  .tabpanel{display:none;}
+  .tabpanel.active{display:block;}
+  .page-title{font-size:1.7rem; color:#fff;}
+  .lede{color:var(--ink-dim); max-width:68ch; margin-top:6px;}
+
+  table{width:100%; border-collapse:collapse; margin-top:16px; font-size:.88rem; background:var(--void-card); border-radius:var(--radius); overflow:hidden;}
+  thead th{background:#000; color:var(--gold); text-align:left; padding:10px 13px; font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; font-weight:600; font-family:'Cinzel',serif; border-bottom:1px solid var(--gold-dim);}
+  tbody td{padding:10px 13px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-dim);}
+  tbody tr:last-child td{border-bottom:none;}
+  td.label{font-weight:600; color:var(--ink); white-space:nowrap;}
+
+  .callout{background:var(--gold-glow); border:1px solid var(--gold-dim); border-radius:var(--radius); padding:14px 18px; margin-top:16px; font-size:.87rem; color:var(--ink-dim);}
+  .callout strong{color:var(--gold);}
+  .callout.teal{background:var(--teal-glow); border-color:var(--teal-dim);}
+  .callout.teal strong{color:var(--teal);}
+  .callout.red{background:var(--red-glow); border-color:var(--red-dim);}
+  .callout.red strong{color:var(--red);}
+
+  .ficha-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;}
+  .ficha-grid .full{grid-column:1/-1;}
+  .ficha-status{font-size:.8rem; color:var(--teal); margin-top:14px;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
+  .card{background:var(--void-card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;}
+  .card h4{font-size:1rem; margin-bottom:6px;}
+  .card p{margin:0; font-size:.87rem; color:var(--ink-dim);}
+
+  .flow-card{background:var(--void-card2); border:1px solid var(--gold-dim); border-radius:10px; padding:22px 24px; margin-top:18px;}
+  .flow-tag{font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold-dim); font-family:'Cinzel',serif; margin-bottom:8px;}
+  .flow-script{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.14rem; color:var(--ink); background:var(--gold-glow); border-left:3px solid var(--gold); padding:14px 18px; border-radius:0 6px 6px 0; margin:10px 0 16px;}
+  .flow-note{font-size:.85rem; color:var(--ink-dim); margin-bottom:14px;}
+  .pv-badge{display:inline-block; font-size:.72rem; letter-spacing:.02em; color:var(--gold); border:1px dashed var(--gold); border-radius:6px; padding:3px 8px; margin:-4px 0 12px;}
+  .opt-more summary{cursor:pointer; color:var(--ink-dim); font-size:.85rem; margin:8px 0;}
+  /* Zona de llamada y cierre (amarillo) */
+  :root{--yel:#F5D547; --yel-soft:#FFF1A8; --yel-glow:rgba(245,213,71,.12); --yel-dim:rgba(245,213,71,.45);}
+  .tabbtn.call{color:var(--yel);}
+  .tabbtn.call::before{content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--yel); margin-right:7px; vertical-align:1px;}
+  .tabbtn.call.active{color:var(--yel); border-bottom-color:var(--yel);}
+  .tabbtn.call:hover{color:var(--yel-soft);}
+  .call-zone .page-title{color:var(--yel);}
+  .call-zone .page-title::after{content:'Llamada y cierre'; display:inline-block; margin-left:12px; font-family:inherit; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:#060606; background:var(--yel); border-radius:4px; padding:3px 8px; vertical-align:middle;}
+  .call-zone .flow-script, .send-msg.speak{background:var(--yel-glow); border-left:3px solid var(--yel); color:var(--yel-soft);}
+  .call-zone .flow-card{border-color:var(--yel-dim);}
+  .call-zone .flow-tag{color:var(--yel);}
+  /* Manual */
+  .manual{margin:18px 0 6px; border:1px solid var(--gold-dim); border-radius:10px; background:var(--void-card2,#0d0d0d);}
+  .manual > summary{cursor:pointer; list-style:none; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;}
+  .manual > summary::-webkit-details-marker{display:none;}
+  .manual > summary::before{content:'▸'; color:var(--gold); margin-right:8px;}
+  .manual[open] > summary::before{content:'▾';}
+  .manual-t{color:var(--gold); font-weight:600; flex:1;}
+  .manual-h{color:var(--ink-faint); font-size:.78rem;}
+  .manual-body{padding:4px 18px 16px; font-size:.9rem; color:var(--ink-dim);}
+  .manual-legend{display:flex; flex-direction:column; gap:6px; padding:10px 14px; border-radius:8px; background:rgba(255,255,255,.03); margin-bottom:10px;}
+  .sw{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px;}
+  .sw-call{background:var(--yel);} .sw-norm{background:var(--ink-faint,#777);}
+  .msec{border-top:1px solid rgba(255,255,255,.06);}
+  .msec > summary{cursor:pointer; padding:10px 2px; color:var(--ink); font-weight:600;}
+  .msec > div{padding:0 2px 10px;}
+  .msec ul, .msec ol{margin:4px 0 0 18px; padding:0;} .msec li{margin-bottom:6px;}
+  .flow-options{display:flex; flex-direction:column; gap:8px;}
+  .flow-opt{text-align:left; background:var(--void-card); border:1px solid var(--line); color:var(--ink); padding:11px 14px; border-radius:7px; font-size:.87rem; cursor:pointer; transition:.15s;}
+  .flow-opt:hover{border-color:var(--gold); color:var(--gold-soft);}
+  .flow-opt.obj{border-left:3px solid var(--red-dim);}
+  .flow-opt.win{border-left:3px solid var(--teal-dim);}
+  .flow-opt.warn{border-left:3px solid var(--gold-dim);}
+  .flow-navrow{display:flex; gap:10px; margin-top:16px;}
+  .flow-back{background:none; border:1px solid var(--line); color:var(--ink-faint); padding:8px 14px; border-radius:6px; font-size:.78rem; cursor:pointer;}
+  .flow-back:hover{color:var(--gold-soft); border-color:var(--gold-dim);}
+  .flow-restart{background:none; border:1px solid var(--line); color:var(--ink-faint); padding:8px 14px; border-radius:6px; font-size:.78rem; cursor:pointer;}
+  .flow-restart:hover{color:var(--gold-soft); border-color:var(--gold-dim);}
+  .overlay-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--red); margin-bottom:6px; font-family:'Cinzel',serif;}
+  .flow-branch-label{font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--gold-dim); margin-top:6px; font-family:'Cinzel',serif;}
+  .flow-branch-row{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:12px; margin-top:10px;}
+  .flow-branch{background:var(--void-card); border:2px solid var(--gold-dim); color:var(--ink); padding:16px 16px; border-radius:9px; font-size:.92rem; cursor:pointer; text-align:center; transition:.15s;}
+  .flow-branch:hover{border-color:var(--gold); color:var(--gold-soft); background:var(--gold-glow);}
+  .flow-branch.win{border-color:var(--teal-dim);}
+  .flow-branch.win:hover{border-color:var(--teal); color:var(--teal);}
+  .termometro-box{background:#000; border:1px solid var(--gold-dim); border-radius:8px; padding:14px 18px; margin-top:16px;}
+  .termometro-box .trow{display:flex; gap:16px; flex-wrap:wrap; margin-top:10px;}
+  .termometro-box input[type=number]{width:60px;}
+  .page-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:920px; margin:26px auto 0; padding-top:20px; border-top:1px solid var(--line); flex-wrap:wrap;}
+  .page-nav-label{font-size:.78rem; color:var(--ink-faint); text-align:center; flex:1;}
+  .page-nav button:disabled{opacity:.35; cursor:default;}
+  @media (max-width:700px){
+    .flow-branch-row{grid-template-columns:1fr;}
+  }
+  .flow-end{border-color:var(--teal-dim); background:var(--teal-glow);}
+  .flow-end .flow-tag{color:var(--teal);}
+
+  .schedule-box{background:#000; border:1px solid var(--gold-dim); border-radius:8px; padding:16px 18px; margin-top:14px;}
+  .schedule-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .schedule-row > div{flex:1; min-width:140px;}
+  .send-msg{background:var(--void-card); border:1px solid var(--line); border-radius:7px; padding:12px 14px; margin-top:12px; font-size:.83rem; color:var(--ink-dim); white-space:pre-wrap;}
+  .send-row{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;}
+  .btn{background:var(--gold); color:#060606; border:none; padding:9px 16px; border-radius:6px; font-size:.82rem; font-weight:600; cursor:pointer;}
+  .btn:hover{background:var(--gold-soft);}
+  .btn.ghost{background:none; border:1px solid var(--gold-dim); color:var(--gold-soft);}
+  .btn.wa{background:#25D366; color:#04140b;}
+  .btn.mail{background:var(--void-card); border:1px solid var(--gold-dim); color:var(--gold-soft);}
+
+  .checklist{list-style:none; padding:0; margin-top:16px;}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:7px 0; font-size:.88rem; color:var(--ink-dim); border-bottom:1px dashed var(--line);}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .box{flex:0 0 15px; width:15px; height:15px; border:1px solid var(--gold-dim); border-radius:2px; margin-top:2px;}
+
+  .export-box{background:#000; border:1px solid var(--gold-dim); border-radius:10px; padding:20px 22px; margin-top:18px; font-family:monospace; font-size:.82rem; white-space:pre-wrap; color:var(--ink-dim); max-height:420px; overflow:auto;}
+
+  .quickbar{position:fixed; left:0; right:0; bottom:0; z-index:60; background:#000; border-top:1px solid var(--gold-dim); padding:9px 22px; display:flex; gap:10px; flex-wrap:wrap; font-size:.78rem;}
+  .qgroup{display:inline-flex; align-items:center; gap:8px; background:var(--void-card); border:1px solid var(--line); border-radius:20px; padding:6px 12px; color:var(--ink-dim); text-decoration:none;}
+  .qgroup:hover{border-color:var(--gold-dim); color:var(--gold-soft);}
+
+  @media (max-width:700px){
+    .ficha-grid, .grid-2{grid-template-columns:1fr;}
+    main{padding:22px 14px 40px;}
+    .schedule-row > div{min-width:100%;}
+    .grid-5{grid-template-columns:repeat(2,1fr) !important;}
+  }
+
+  /* ---------- Informe de análisis ---------- */
+  .informe-warn{background:var(--red-glow); border:1px solid var(--red-dim); color:#E9A99A; text-align:center; padding:10px 16px; font-size:.82rem; font-weight:600; border-radius:var(--radius); margin-bottom:18px;}
+  .informe-section{margin-top:26px;}
+  .informe-section h3{font-size:1.15rem; margin-bottom:4px;}
+  .grid-5{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:14px;}
+  .stat{background:var(--void-card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 8px; text-align:center;}
+  .stat .num{font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.5rem; color:var(--gold);}
+  .stat .lbl{font-size:.66rem; color:var(--ink-dim); margin-top:4px; line-height:1.3;}
+  .lectura{background:var(--gold-glow); border:1px solid var(--gold-dim); border-radius:var(--radius); padding:11px 15px; margin-top:10px; font-size:.85rem; color:var(--ink-dim);}
+  .lectura strong{color:var(--gold);}
+  .barrow{display:flex; align-items:center; gap:10px; margin-top:8px; font-size:.85rem;}
+  .barrow .name{width:110px; flex:0 0 auto; color:var(--ink);}
+  .barrow .bar-bg{flex:1; background:#000; border-radius:4px; height:15px; overflow:hidden;}
+  .barrow .bar-fill{height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold));}
+  .barrow .pct{width:50px; text-align:right; color:var(--gold-soft); font-weight:600; flex:0 0 auto;}
+  .estado-chip{padding:6px 12px; font-size:.78rem;}
+  .estado-chip.on{background:var(--gold-glow); border-color:var(--gold); color:var(--gold);}
+  .estado-badge{display:inline-block; font-size:.68rem; font-weight:600; padding:2px 8px; border-radius:10px; margin-left:8px; vertical-align:middle;}
+  .estado-badge.seguimiento{background:rgba(201,168,76,.15); color:var(--gold);}
+  .estado-badge.ganado{background:rgba(74,191,163,.18); color:var(--teal);}
+  .estado-badge.perdido{background:rgba(217,123,107,.15); color:var(--red);}
+  .estado-badge.sindefinir{background:var(--void-card); color:var(--ink-faint); border:1px solid var(--line);}
+  .section-tag{font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-dim);}
+  h3{margin-top:26px;}
+  .calc-box,.cfg-box{background:#000; border:1px solid var(--gold-dim); border-radius:8px; padding:16px 18px; margin-top:16px;}
+  .calc-res{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px;}
+  .calc-res .stat .num{font-size:1.25rem;}
+  .cfg-row{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:8px;}
+  .cfg-row label{display:flex; align-items:center; gap:7px; font-size:.86rem; color:var(--ink-dim); margin:0; cursor:pointer;}
+  .cfg-row input[type=number]{width:64px;}
+  .cfg-sum{margin-top:14px; font-size:.88rem; color:var(--ink-dim);}
+  .cfg-sum strong{color:var(--gold-soft);}
+  .cfg-sum table{margin-top:10px;}
+  .pend-list{margin:8px 0 0; padding-left:18px; font-size:.85rem; color:var(--ink-dim);}
+  .pend-list li{margin:3px 0;}
+  @media (max-width:700px){
+    .calc-res{grid-template-columns:1fr 1fr;} .quickbar{position:static;} body{padding-bottom:0;}
+    table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    .btn,.flow-opt,.flow-back,.flow-restart,.tabbtn{min-height:44px;}
+    .btn{padding:11px 16px; font-size:.9rem;}
+    .flow-opt{font-size:.95rem; padding:12px 14px;}
+    .flow-script{font-family:'DM Sans',sans-serif; font-style:normal; font-size:1.02rem; line-height:1.55;}
+    input,select,textarea{font-size:16px !important;}
+  }
+
+  /* ===== Diseño web Closer Search ===== */
+  header.top{background:rgba(6,6,6,.95); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .brandbar{max-width:1180px; margin:0 auto; padding:0 28px; min-height:76px;}
+  .logo{display:flex; align-items:center; gap:12px; text-decoration:none;}
+  .logo svg{width:38px; height:38px; flex:0 0 auto;}
+  .logo-text{display:flex; flex-direction:column; line-height:1.15;}
+  .logo .brand-name{font-family:'Cinzel',serif; font-weight:600; font-size:1.02rem; color:#fff; letter-spacing:.08em;}
+  .logo .brand-name .search{color:var(--gold);}
+  .logo-sub{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.88rem; color:var(--ink-faint);}
+  .top-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .nav-link{color:var(--ink-dim); text-decoration:none; font-size:.9rem; font-weight:500; padding:10px 12px;}
+  .nav-link:hover{color:var(--gold-soft);}
+  .nav-cta{background:var(--gold); color:#060606; text-decoration:none; font-weight:600; font-size:.88rem; padding:11px 18px; border-radius:4px;}
+  .nav-cta:hover{background:var(--gold-soft);}
+  .tabs{justify-content:flex-start; max-width:none; padding:0 max(22px, calc((100% - 1124px) / 2)); background:var(--void);}
+  .tabbtn{font-size:.86rem; font-weight:500; padding:14px 14px;}
+  .page-title{font-size:2.2rem; letter-spacing:-.01em;}
+  .site-footer{margin-top:50px; padding:50px 28px 28px; background:var(--void-soft); border-top:1px solid var(--line);}
+  .ft-grid{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:34px;}
+  .ft-grid h5{font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 12px;}
+  .ft-grid a, .ft-grid > div > span{display:block; color:var(--ink-dim); text-decoration:none; font-size:.88rem; margin-bottom:8px;}
+  .ft-grid a:hover{color:var(--gold-soft);}
+  .ft-brand p{font-size:.88rem; color:var(--ink-faint); margin-top:14px; max-width:320px;}
+  .ft-bottom{max-width:1180px; margin:30px auto 0; padding-top:18px; border-top:1px solid var(--line); font-size:.78rem; color:var(--ink-faint);}
+  main{max-width:1000px;}
+  .page-nav{max-width:1000px;}
+  @media (max-width:760px){
+    .brandbar{padding:10px 16px; gap:10px;}
+    .logo-sub{display:none;}
+    .brandbar{flex-wrap:nowrap; min-height:64px;}
+    .leadname-box{display:none;}
+    .top-right{gap:4px; flex-wrap:nowrap;}
+    .nav-link{padding:8px 6px; font-size:.82rem;}
+    .nav-cta{padding:9px 12px; font-size:.8rem;}
+    .logo svg{width:32px; height:32px;}
+    .logo .brand-name{font-size:.9rem;}
+    .ft-grid{grid-template-columns:1fr;}
+    .page-title{font-size:1.7rem;}
+  }
+  .send-msg, .flow-script, td{overflow-wrap:anywhere; word-break:break-word;}
+
+  .flow-opt.win{border-left:3px solid var(--teal);}
+  .flow-opt.obj{border-left:3px solid var(--red);}
+  .flow-opt.warn{border-left:3px solid var(--gold);}
+  .lede, .flow-note, .card p, .callout, .checklist li, tbody td{hyphens:none; -webkit-hyphens:none;}
+  .lede, .card p, .callout, .manual-body li{text-align:justify; text-justify:inter-word; text-align-last:left;}
+  textarea{resize:vertical;}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brandbar">
+    <a class="logo" href="#" onclick="goTab('ficha'); return false;"><svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#C9A84C" stroke-width="3" fill="#060606"/><polygon points="50,16 79,32 79,68 50,84 21,68 21,32" stroke="#8E763A" stroke-width="1.2" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#C9A84C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-text"><span class="brand-name">CLOSER<span class="search"> SEARCH</span></span><span class="logo-sub">Guía de llamada · BuzzBlend · Setters</span></span></a>
+    <div class="top-right">
+      <div class="leadname-box">Empresa <input type="text" id="empInput" placeholder="Nombre de la empresa"></div>
+      <a class="nav-link" href="index.html" target="_blank" rel="noopener">Informe</a>
+      <a class="nav-cta" href="#" onclick="nuevaFicha(); return false;">Nueva empresa</a>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tabbtn active" data-tab="ficha">Ficha</button>
+    <button class="tabbtn" data-tab="preparar">Antes de llamar</button>
+    <button class="tabbtn call" data-tab="llamada">Llamada</button>
+    <button class="tabbtn call" data-tab="objeciones">Objeciones</button>
+    <button class="tabbtn call" data-tab="agendar">Agendar la cita</button>
+    <button class="tabbtn" data-tab="volver">Volver a llamar</button>
+    <button class="tabbtn" data-tab="mensajes">Mensajes</button>
+    <button class="tabbtn" data-tab="informe">Informe del turno</button>
+    <button class="tabbtn" data-tab="exportar">Fichas y copia</button>
+  </div>
+</header>
+
+<main>
+
+  <details class="manual" id="manual">
+    <summary><span class="manual-t">Manual de instrucciones · Cómo funciona esta guía</span><span class="manual-h">Pulsa para abrir o cerrar</span></summary>
+    <div class="manual-body">
+      <div class="manual-legend">
+        <span><i class="sw sw-call"></i> <b>Amarillo.</b> Pestañas que usas con el cliente al teléfono y textos que dices en voz alta.</span>
+        <span><i class="sw sw-norm"></i> <b>Normal.</b> Preparación, consulta y registro, antes o después de la llamada.</span>
+      </div>
+      <details class="msec"><summary>1 · Antes de empezar, una sola vez</summary><div><ul>
+        <li>En <b>Ficha</b>, elige tu nombre y tu turno. Se usan en los guiones, los mensajes y el informe.</li>
+        <li>Todo se guarda en este navegador. Usa siempre el mismo ordenador y el mismo navegador, nunca en ventana privada.</li>
+        <li>Las empresas y los leads están en el CRM de BuzzBlend. Esta guía es para hablar y para llevar tu registro del turno. Lo que pase en cada llamada se registra también en el CRM.</li>
+      </ul></div></details>
+      <details class="msec"><summary>2 · Antes de cada llamada</summary><div><ul>
+        <li>Pulsa <b>Nueva empresa</b> y copia del CRM nombre, sector, empleados, teléfono y quien decide.</li>
+        <li>En <b>Antes de llamar</b>, dos minutos en su web y su LinkedIn. Anota una señal y el nombre del gerente.</li>
+        <li>Si la empresa ya estaba en tus fichas, ábrela desde <b>Fichas y copia</b> y la recuperas con todo lo anotado.</li>
+      </ul></div></details>
+      <details class="msec"><summary>3 · Durante la llamada</summary><div><ol>
+        <li>Ve a <b>Llamada</b> y elige quién contesta.</li>
+        <li>Lee el texto en amarillo. Es lo que dices. Debajo, en gris, la nota interna, que no se lee.</li>
+        <li>Pulsa el botón con lo que responde. Los de borde rojo son objeciones y los verdes avanzan.</li>
+        <li><b>← Atrás</b> vuelve un paso y <b>↺ Reiniciar</b> empieza la llamada de cero.</li>
+        <li>Los datos entre corchetes se rellenan solos con la Ficha.</li>
+      </ol></div></details>
+      <details class="msec"><summary>4 · Al terminar la llamada</summary><div><ul>
+        <li>Cada final muestra el resultado. Pulsa <b>Registrar la llamada</b>. Queda apuntada con fecha, hora, resultado, si hablaste con quien decide y las objeciones.</li>
+        <li>Si hay cita, pasa a <b>Agendar la cita</b> y completa la lista antes de colgar.</li>
+        <li>Si hay que volver a llamar, fija día y hora en <b>Volver a llamar</b>. Puedes añadirlo a tu Google Calendar.</li>
+        <li>Regístralo también en el CRM de BuzzBlend.</li>
+      </ul></div></details>
+      <details class="msec"><summary>5 · Al cerrar el turno</summary><div><ul>
+        <li><b>Informe del turno</b> te da llamadas, conversaciones, decisores, citas, franjas y objeciones.</li>
+        <li>Desde ahí puedes descargar el PDF del turno o enviarlo por WhatsApp.</li>
+        <li>Cada viernes, descarga tu copia en <b>Fichas y copia</b>.</li>
+      </ul></div></details>
+      <details class="msec"><summary>6 · Reglas que no se saltan</summary><div><ul>
+        <li>Te presentas siempre como BuzzBlend y dices que es una llamada en frío.</li>
+        <li>No das precios. El objetivo es la reunión de diagnóstico con quien decide.</li>
+        <li>Nada de «validado por la UE». La metodología se basa en los criterios de la Unión Europea.</li>
+        <li>Correo o WhatsApp solo con permiso de la persona.</li>
+        <li>Quien pide no ser llamado se marca «No contactar» ese mismo día.</li>
+      </ul></div></details>
+    </div>
+  </details>
+
+  <!-- FICHA -->
+  <section class="tabpanel active" id="tab-ficha">
+    <h2 class="page-title">Ficha de la empresa</h2>
+    <p class="lede">Rellénala con los datos del CRM antes de llamar y complétala durante la llamada. Estos datos sustituyen las etiquetas de los guiones y de los mensajes.</p>
+    <div id="hoy-box"></div>
+    <div class="ficha-grid">
+      <div><label>Tu nombre</label><input type="text" data-s="setter" placeholder="Tu nombre de pila"></div>
+      <div><label>Tu turno</label><select data-s="turno"><option value="">Elegir...</option><option>Mañana · 9 a 14 h</option><option>Tarde · 15 a 20 h</option></select></div>
+      <div><label>Empresa</label><input type="text" data-f="empresa"></div>
+      <div><label>Sector</label><select data-f="sector"><option value="">Elegir...</option><option>Industria ligera</option><option>Mantenimiento industrial</option><option>Logística</option><option>Venta mayorista</option><option>Otro sector B2B</option></select></div>
+      <div><label>Empleados (aprox.)</label><input type="number" min="0" data-f="empleados" placeholder="ej. 25"></div>
+      <div><label>Prioridad</label><select data-f="prioridad"><option value="">Elegir...</option><option>A</option><option>B</option><option>C</option></select></div>
+      <div><label>Provincia</label><input type="text" data-f="provincia"></div>
+      <div><label>Web</label><input type="text" data-f="web" placeholder="ej. empresa.es"></div>
+      <div><label>Teléfono de la empresa</label><input type="tel" data-f="telefono"></div>
+      <div><label>Extensión o directo del decisor</label><input type="text" data-f="extension"></div>
+      <div><label>Nombre de quien decide</label><input type="text" data-f="decisor"></div>
+      <div><label>Cargo</label><select data-f="cargo"><option value="">Elegir...</option><option>Gerente</option><option>Director de operaciones</option><option>Socio</option><option>Otro</option></select></div>
+      <div><label>Quien atiende en recepción</label><input type="text" data-f="recepcion"></div>
+      <div><label>Con quién has hablado</label><select data-f="hablado"><option value="">Elegir...</option><option>Quien decide</option><option>Recepción</option><option>Otra persona del equipo</option><option>Nadie todavía</option></select></div>
+      <div><label>Correo (solo si lo ha dado)</label><input type="email" data-f="email"></div>
+      <div><label>Móvil (solo si lo ha dado)</label><input type="tel" data-f="movil"></div>
+      <div><label>Permiso para WhatsApp</label><select data-f="permisoWA"><option value="">Elegir...</option><option>Sí</option><option>No</option></select></div>
+      <div><label>Estado</label><select data-f="estado"><option value="">Elegir...</option><option>Nueva</option><option>En secuencia</option><option>Decisor localizado</option><option>Seguimiento</option><option>Cita agendada</option><option>No encaja</option><option>No interesa</option><option>Sin respuesta</option><option>No contactar</option></select></div>
+      <div class="full"><label>Señal para abrir la llamada</label><input type="text" data-f="senal" placeholder="ej. he visto que estáis buscando otra vez a alguien para administración"></div>
+      <div class="full"><label>Dolor, con sus palabras</label><textarea rows="2" data-f="dolor"></textarea></div>
+      <div class="full"><label>Qué quiere resolver primero (para el consultor)</label><input type="text" data-f="resolver"></div>
+      <div><label>Intentos hechos</label><input type="number" min="0" data-f="intentos"></div>
+      <div><label>Asistirán a la reunión</label><input type="text" data-f="asisten" placeholder="ej. gerente y director de operaciones"></div>
+      <div class="full"><label>Notas</label><textarea rows="3" data-f="notas"></textarea></div>
+    </div>
+    <p class="ficha-status" id="ficha-status"></p>
+  </section>
+
+  <!-- PREPARAR -->
+  <section class="tabpanel" id="tab-preparar">
+    <h2 class="page-title">Antes de llamar</h2>
+    <p class="lede">Dos minutos por empresa. Mejor 15 llamadas bien preparadas que 40 a ciegas.</p>
+    <h3>Comprobar que encaja</h3>
+    <ul class="checklist">
+      <li><span class="box"></span> Empresa B2B de industria ligera, mantenimiento industrial, logística o venta mayorista, u otro sector B2B parecido</li>
+      <li><span class="box"></span> Alrededor de 25 empleados, entre 15 y 60 es prioridad A</li>
+      <li><span class="box"></span> No está marcada como «No contactar» ni la trabaja otra persona en el CRM</li>
+    </ul>
+    <h3>Buscar una señal</h3>
+    <div class="grid-2">
+      <div class="card"><h4>Rotación administrativa</h4><p>Ofertas de empleo repetidas para administración, facturación, compras o almacén, en su web, LinkedIn o portales de empleo.</p></div>
+      <div class="card"><h4>Facturación estancada</h4><p>Si el CRM o un directorio de empresas muestra la misma facturación varios años seguidos.</p></div>
+      <div class="card"><h4>Cambio de directiva</h4><p>Nuevo gerente o director de operaciones en LinkedIn, relevo generacional o noticias de la empresa.</p></div>
+      <div class="card"><h4>Crecimiento</h4><p>Nueva nave, nueva delegación, más rutas o más clientes. Crecer con los mismos procesos es un dolor.</p></div>
+    </div>
+    <h3>Encontrar a quien decide</h3>
+    <p class="lede">El gerente o, en empresas grandes con presupuesto por departamentos, el director de operaciones. Búscalo en la web, en LinkedIn o en el registro mercantil y anótalo en la Ficha. Pedir por su nombre es la mejor forma de pasar la recepción.</p>
+    <div class="callout"><strong>Antes de marcar.</strong> Ficha con empresa, sector, decisor y señal. Pestaña Llamada abierta. CRM abierto en la empresa.</div>
+  </section>
+
+  <!-- LLAMADA -->
+  <section class="tabpanel call-zone" id="tab-llamada">
+    <h2 class="page-title">Llamada</h2>
+    <p class="lede">Lee el texto amarillo y pulsa lo que responde. El objetivo es uno, la reunión de diagnóstico con quien decide.</p>
+    <div id="flow-container"></div>
+  </section>
+
+  <!-- OBJECIONES -->
+  <section class="tabpanel call-zone" id="tab-objeciones">
+    <h2 class="page-title">Objeciones</h2>
+    <p class="lede">Acceso rápido sin salir de la llamada. Pulsa una para abrirla dentro del recorrido de la llamada.</p>
+    <div class="flow-options" id="obj-list" style="margin-top:16px;"></div>
+  </section>
+
+  <!-- AGENDAR -->
+  <section class="tabpanel call-zone" id="tab-agendar">
+    <h2 class="page-title">Agendar la cita</h2>
+    <p class="lede">Todo esto se hace antes de colgar. Una cita sin esto no es una cita válida.</p>
+    <div class="schedule-box">
+      <div class="schedule-row">
+        <div><label>Día de la reunión</label><input type="date" data-f="citaFecha"></div>
+        <div><label>Hora</label><input type="time" data-f="citaHora"></div>
+        <div><label>Consultor</label><select data-f="consultor"><option value="">Elegir...</option><option>Nelo</option><option>Consultor de BuzzBlend</option></select></div>
+      </div>
+      <div id="agenda-link" style="margin-top:12px;"></div>
+    </div>
+    <ul class="checklist" id="cita-check"></ul>
+    <h3>Lo que dices</h3>
+    <div class="flow-script" id="cita-say"></div>
+    <h3>Nota para el consultor</h3>
+    <div class="send-msg" id="cita-nota"></div>
+    <div class="send-row"><button class="btn ghost" onclick="copyEl('cita-nota')">Copiar la nota</button></div>
+    <h3>Confirmación al momento</h3>
+    <div class="send-msg" id="cita-conf"></div>
+    <div class="send-row" id="cita-conf-btns"></div>
+  </section>
+
+  <!-- VOLVER A LLAMAR -->
+  <section class="tabpanel" id="tab-volver">
+    <h2 class="page-title">Volver a llamar</h2>
+    <p class="lede">Ningún seguimiento sin día y hora. Fíjalos aquí y en el CRM.</p>
+    <div class="schedule-box">
+      <div class="schedule-row">
+        <div><label>Día</label><input type="date" data-f="proxFecha"></div>
+        <div><label>Hora</label><input type="time" data-f="proxHora"></div>
+        <div><label>Motivo</label><select data-f="proxMotivo"><option value="">Elegir...</option><option>No estaba quien decide</option><option>Pidió que le llamara</option><option>Se le envió un correo</option><option>Seguimiento tras objeción</option><option>Siguiente intento de la secuencia</option><option>Confirmar la cita</option></select></div>
+      </div>
+      <div class="send-row"><a class="btn" id="gcal" target="_blank" rel="noopener" href="#">Añadir a mi Google Calendar</a></div>
+    </div>
+    <h3>Secuencia de intentos</h3>
+    <table><thead><tr><th>Intento</th><th>Cuándo</th><th>Cómo</th></tr></thead><tbody>
+      <tr><td class="label">1</td><td>Día 1</td><td>Llamada en la franja del turno</td></tr>
+      <tr><td class="label">2</td><td>Día 2</td><td>Llamada en la otra parte del día</td></tr>
+      <tr><td class="label">3</td><td>Día 4</td><td>Llamada y, si hay correo autorizado, correo de presentación</td></tr>
+      <tr><td class="label">4</td><td>Día 7</td><td>Llamada en una franja nueva</td></tr>
+      <tr><td class="label">5</td><td>Día 10</td><td>Llamada y, si hubo conversación y permiso, WhatsApp breve</td></tr>
+      <tr><td class="label">6</td><td>Día 14</td><td>Última llamada. Después, «Sin respuesta» y vuelve a la base en 3 o 4 meses</td></tr>
+    </tbody></table>
+    <h3>Mis seguimientos</h3>
+    <div id="recall-list"></div>
+  </section>
+
+  <!-- MENSAJES -->
+  <section class="tabpanel" id="tab-mensajes">
+    <h2 class="page-title">Mensajes</h2>
+    <p class="lede">Solo a quien ha dado su correo o su móvil para eso. Se rellenan con la Ficha.</p>
+    <div id="msgs"></div>
+  </section>
+
+  <!-- INFORME -->
+  <section class="tabpanel" id="tab-informe">
+    <h2 class="page-title">Informe del turno</h2>
+    <p class="lede">Se genera con las llamadas que has registrado en este navegador.</p>
+    <div class="cfg-row" style="margin-top:14px;">
+      <label><input type="radio" name="rango" value="hoy" checked> Hoy</label>
+      <label><input type="radio" name="rango" value="semana"> Últimos 7 días</label>
+      <label><input type="radio" name="rango" value="todo"> Todo</label>
+    </div>
+    <div id="informe-output" style="margin-top:16px;"></div>
+    <div class="send-row" style="margin-top:18px;">
+      <button class="btn" onclick="pdfInforme()">Descargar el PDF del turno</button>
+      <button class="btn wa" onclick="waInforme()">Enviar el resumen por WhatsApp</button>
+    </div>
+    <h3>Llamadas registradas</h3>
+    <div id="calls-list"></div>
+  </section>
+
+  <!-- EXPORTAR -->
+  <section class="tabpanel" id="tab-exportar">
+    <h2 class="page-title">Fichas y copia</h2>
+    <p class="lede">Tus empresas guardadas en este navegador y la copia de seguridad.</p>
+    <div class="send-row">
+      <button class="btn" onclick="nuevaFicha()">Nueva empresa</button>
+      <button class="btn ghost" onclick="descargarCopia()">Descargar mi copia</button>
+      <label class="btn ghost" style="display:inline-block; margin:0; cursor:pointer;">Cargar una copia<input type="file" accept=".json" id="importFile" style="display:none"></label>
+    </div>
+    <h3>Ficha actual en texto</h3>
+    <div class="export-box" id="export-box"></div>
+    <div class="send-row"><button class="btn ghost" onclick="copyEl('export-box')">Copiar para el CRM</button></div>
+    <h3>Empresas guardadas</h3>
+    <div class="cfg-row"><input type="text" id="buscar" placeholder="Buscar empresa" style="max-width:320px;"></div>
+    <div id="fichas-list"></div>
+  </section>
+
+  <div class="page-nav">
+    <button class="btn ghost" id="pageNavPrev" onclick="pageNav(-1)">← Página anterior</button>
+    <span class="page-nav-label" id="pageNavLabel"></span>
+    <button class="btn" id="pageNavNext" onclick="pageNav(1)">Página siguiente →</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="ft-grid">
+    <div class="ft-brand"><span class="logo"><svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#C9A84C" stroke-width="3" fill="#060606"/><polygon points="50,16 79,32 79,68 50,84 21,68 21,32" stroke="#8E763A" stroke-width="1.2" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#C9A84C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-text"><span class="brand-name">CLOSER<span class="search"> SEARCH</span></span><span class="logo-sub">Selección de talento de cierre</span></span></span>
+      <p>Seleccionamos, formamos y dirigimos equipos de cierre para empresas digitales.</p></div>
+    <div><h5>Herramientas</h5><a href="index.html" target="_blank" rel="noopener">Informe operativo</a><a href="index.html#objeciones" target="_blank" rel="noopener">Objeciones en detalle</a><a href="index.html#cita" target="_blank" rel="noopener">Criterios de cita válida</a></div>
+    <div><h5>Closer Search</h5><span>Closer Search Consulting S.L.</span><span>Barcelona</span><a href="https://www.closersearch.com" target="_blank" rel="noopener">www.closersearch.com</a></div>
+  </div>
+  <div class="ft-bottom">© 2026 Closer Search · Guía de llamada interna para BuzzBlend</div>
+</footer>
+
+<div class="quickbar">
+  <a class="qgroup" href="index.html" target="_blank" rel="noopener">Informe operativo</a>
+  <a class="qgroup" href="#" onclick="goTab('objeciones'); return false;">Objeciones</a>
+  <a class="qgroup" href="#" onclick="goTab('agendar'); return false;">Agendar la cita</a>
+  <a class="qgroup" href="#" onclick="restartFlow(); goTab('llamada'); return false;">↺ Nueva llamada</a>
+</div>
+
+<script>
+// =====================================================================
+//  Guía de llamada · BuzzBlend · Setters B2B · Closer Search
+// =====================================================================
+const P = 'bbs_';
+const AGENDA = ''; // Enlace de Calendly o Google Calendar de BuzzBlend, pendiente
+const FIRMA_EMAIL = ''; // Correo con el que firman los setters, pendiente
+
+function lsGet(k, d){ try{ const v = localStorage.getItem(P+k); return v===null ? d : v; }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(P+k, v); }catch(e){} }
+function readJSON(k, d){ try{ const v = JSON.parse(lsGet(k, 'null')); return v===null ? d : v; }catch(e){ return d; } }
+function writeJSON(k, v){ lsSet(k, JSON.stringify(v)); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function hoyISO(){ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fechaLarga(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-').map(Number); const dt=new Date(y,m-1,d); return DIAS[dt.getDay()]+' '+d+' de '+MESES[m-1]; }
+
+// ---------- Ajustes y fichas ----------
+let S = readJSON('ajustes', {setter:'', turno:''});
+let FICHAS = readJSON('fichas', {});
+let curId = lsGet('cur', '');
+let CALLS = readJSON('calls', []);
+const FIELDS = ['empresa','sector','empleados','prioridad','provincia','web','telefono','extension','decisor','cargo','recepcion','hablado','email','movil','permisoWA','estado','senal','dolor','resolver','intentos','asisten','notas','citaFecha','citaHora','consultor','proxFecha','proxHora','proxMotivo'];
+function blankFicha(){ const f={}; FIELDS.forEach(k=>f[k]=''); f.estado='Nueva'; f.intentos='0'; f.creada=new Date().toISOString(); return f; }
+function newId(){ return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+if(!curId || !FICHAS[curId]){ curId=newId(); FICHAS[curId]=blankFicha(); }
+let F = FICHAS[curId];
+function saveFichas(){ F.actualizada=new Date().toISOString(); FICHAS[curId]=F; writeJSON('fichas', FICHAS); lsSet('cur', curId); }
+function saveAjustes(){ writeJSON('ajustes', S); }
+
+function bindAll(){
+  document.querySelectorAll('[data-f]').forEach(el=>{ const k=el.dataset.f; if(el.value!==(F[k]||'')) el.value=F[k]||''; });
+  document.querySelectorAll('[data-s]').forEach(el=>{ const k=el.dataset.s; if(el.value!==(S[k]||'')) el.value=S[k]||''; });
+  document.getElementById('empInput').value = F.empresa||'';
+}
+document.addEventListener('input', onField);
+document.addEventListener('change', onField);
+function onField(e){
+  const el=e.target;
+  if(el.dataset && el.dataset.f){
+    const k=el.dataset.f; F[k]=el.value;
+    document.querySelectorAll('[data-f="'+k+'"]').forEach(x=>{ if(x!==el && x.value!==el.value) x.value=el.value; });
+    if(k==='empresa') document.getElementById('empInput').value=el.value;
+    saveFichas(); status('✓ Guardado en este navegador'); refreshAll();
+  } else if(el.dataset && el.dataset.s){
+    S[el.dataset.s]=el.value; saveAjustes(); status('✓ Guardado'); refreshAll();
+  } else if(el.id==='empInput'){
+    F.empresa=el.value; document.querySelectorAll('[data-f="empresa"]').forEach(x=>x.value=el.value); saveFichas(); refreshAll();
+  } else if(el.name==='rango'){ renderInforme(); }
+  else if(el.id==='buscar'){ renderFichas(); }
+}
+let stT; function status(t){ const s=document.getElementById('ficha-status'); if(!s) return; s.textContent=t; clearTimeout(stT); stT=setTimeout(()=>s.textContent='',1600); }
+
+function nuevaFicha(){
+  if((F.empresa||'').trim()) saveFichas();
+  curId=newId(); F=blankFicha(); FICHAS[curId]=F; saveFichas();
+  bindAll(); restartFlow(); refreshAll(); goTab('ficha');
+  const i=document.querySelector('[data-f="empresa"]'); if(i) i.focus();
+}
+function abrirFicha(id){
+  if(!FICHAS[id]) return;
+  saveFichas(); curId=id; F=FICHAS[id]; lsSet('cur', curId);
+  bindAll(); restartFlow(); refreshAll(); goTab('ficha'); window.scrollTo({top:0});
+}
+function borrarFicha(id){
+  if(!FICHAS[id]) return;
+  if(!confirm('¿Borrar la ficha de '+(FICHAS[id].empresa||'esta empresa')+'? Las llamadas registradas se mantienen.')) return;
+  delete FICHAS[id]; writeJSON('fichas', FICHAS);
+  if(id===curId){ curId=newId(); F=blankFicha(); FICHAS[curId]=F; saveFichas(); bindAll(); }
+  renderFichas();
+}
+
+// ---------- Sustitución de etiquetas ----------
+function fill(t){
+  const sector = F.sector && F.sector!=='Otro sector B2B' ? F.sector.toLowerCase() : '[sector]';
+  return t
+    .replace(/\[setter\]/g, (S.setter||'').trim() || '[tu nombre]')
+    .replace(/\[empresa\]/g, (F.empresa||'').trim() || '[empresa]')
+    .replace(/\[decisor\]/g, (F.decisor||'').trim() || '[nombre de quien decide]')
+    .replace(/\[decisorPila\]/g, ((F.decisor||'').trim().split(' ')[0]) || '[nombre]')
+    .replace(/\[recepcion\]/g, (F.recepcion||'').trim() || '')
+    .replace(/\[sector\]/g, sector)
+    .replace(/\[senal\]/g, (F.senal||'').trim())
+    .replace(/\[dia\]/g, F.citaFecha ? fechaLarga(F.citaFecha) : '[día]')
+    .replace(/\[hora\]/g, F.citaHora || '[hora]')
+    .replace(/\[consultor\]/g, F.consultor==='Nelo' ? 'Nelo' : 'un consultor de BuzzBlend')
+    .replace(/\[resolver\]/g, (F.resolver||'').trim() || '[lo que quiere resolver]');
+}
+
+// ---------- Pestañas ----------
+const PAGE_ORDER = ['ficha','preparar','llamada','objeciones','agendar','volver','mensajes','informe','exportar'];
+const PAGE_TITLES = {ficha:'Ficha', preparar:'Antes de llamar', llamada:'Llamada', objeciones:'Objeciones', agendar:'Agendar la cita', volver:'Volver a llamar', mensajes:'Mensajes', informe:'Informe del turno', exportar:'Fichas y copia'};
+document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click', ()=>goTab(b.dataset.tab)));
+function currentTab(){ const a=document.querySelector('.tabbtn.active'); return a?a.dataset.tab:'ficha'; }
+function goTab(name){
+  document.querySelectorAll('.tabbtn').forEach(x=>x.classList.toggle('active', x.dataset.tab===name));
+  document.querySelectorAll('.tabpanel').forEach(x=>x.classList.toggle('active', x.id==='tab-'+name));
+  const ab=document.querySelector('.tabbtn[data-tab="'+name+'"]'); if(ab && ab.scrollIntoView) ab.scrollIntoView({block:'nearest', inline:'center'});
+  refreshAll(); updatePageNav();
+}
+function pageNav(dir){ const i=PAGE_ORDER.indexOf(currentTab())+dir; if(i<0||i>=PAGE_ORDER.length) return; goTab(PAGE_ORDER[i]); window.scrollTo({top:0, behavior:'smooth'}); }
+function updatePageNav(){ const i=PAGE_ORDER.indexOf(currentTab()); document.getElementById('pageNavPrev').disabled=i<=0; document.getElementById('pageNavNext').disabled=i>=PAGE_ORDER.length-1; document.getElementById('pageNavLabel').textContent=(i+1)+' / '+PAGE_ORDER.length+' · '+PAGE_TITLES[PAGE_ORDER[i]]; }
+
+// ---------- Recorrido de la llamada ----------
+const RES = {
+  cita:{lbl:'Cita agendada', estado:'Cita agendada', conv:true, ok:true},
+  recall:{lbl:'Volver a llamar', estado:'Seguimiento', conv:true},
+  correo:{lbl:'Correo enviado y seguimiento', estado:'Seguimiento', conv:true},
+  localizado:{lbl:'Decisor localizado, volver a llamar', estado:'Decisor localizado', conv:true},
+  recepcion:{lbl:'Bloqueo en recepción', estado:'En secuencia', conv:true},
+  nointeresa:{lbl:'No interesa', estado:'No interesa', conv:true},
+  noencaja:{lbl:'No encaja', estado:'No encaja', conv:true},
+  nocontactar:{lbl:'No contactar', estado:'No contactar', conv:true},
+  buzon:{lbl:'Buzón de voz', estado:'En secuencia'},
+  nocontesta:{lbl:'No contesta o comunica', estado:'En secuencia'},
+  erroneo:{lbl:'Número erróneo o empresa cerrada', estado:'No encaja'}
+};
+const FLOW = {
+  start:{tag:'Quién contesta', say:'', note:'Marca el teléfono de la empresa. Cuando contesten, pulsa quién es.', opts:[
+    {t:'Contesta la recepción o la centralita', n:'recep', c:'warn'},
+    {t:'Contesta quien decide (gerente o director de operaciones)', n:'apertura', c:'win', dec:true},
+    {t:'Contesta otra persona del equipo', n:'otro', c:'warn'},
+    {t:'Salta el buzón de voz', n:'fin_buzon'},
+    {t:'No contesta o comunica', n:'fin_nocontesta'},
+    {t:'Número erróneo o empresa cerrada', n:'fin_erroneo'}
+  ]},
+  recep:{tag:'Recepción', say:'Hola, buenos días. ¿Me pasas con [decisor], por favor? Soy [setter], de BuzzBlend.', note:'Tono tranquilo y seguro, pidiendo por su nombre. Si no tienes el nombre, pide por «el gerente» y pregunta cómo se llama.', opts:[
+    {t:'Me pasa', n:'apertura', c:'win', dec:true},
+    {t:'¿De parte de quién? ¿Para qué es?', n:'recep_motivo', c:'obj'},
+    {t:'No está o está reunido', n:'recep_noesta', c:'warn'},
+    {t:'Mándalo por correo', n:'recep_correo', c:'warn'},
+    {t:'No pasamos llamadas comerciales', n:'recep_bloqueo', c:'obj'}
+  ]},
+  recep_motivo:{tag:'Recepción · motivo', say:'Soy [setter], de BuzzBlend. Es sobre cómo organizáis los procesos de administración y operaciones de [empresa]. Es algo breve que tengo que comentar con [decisor].', note:'Motivo breve y concreto. No expliques el servicio a quien no decide.', opts:[
+    {t:'Me pasa', n:'apertura', c:'win', dec:true},
+    {t:'No está o está reunido', n:'recep_noesta', c:'warn'},
+    {t:'Mándalo por correo', n:'recep_correo', c:'warn'},
+    {t:'No pasamos llamadas comerciales', n:'recep_bloqueo', c:'obj'}
+  ]},
+  recep_noesta:{tag:'Recepción · no está', say:'Sin problema. ¿A qué hora le suelo pillar mejor? ¿Tiene extensión directa o un correo donde le pueda escribir? Por cierto, ¿con quién hablo?', note:'Anota en la Ficha el nombre de quien decide, la franja, la extensión y el nombre de quien atiende. La próxima vez, salúdale por su nombre.', opts:[
+    {t:'Me da franja, extensión o correo', n:'fin_localizado', c:'win'},
+    {t:'No me da nada', n:'fin_recepcion'}
+  ]},
+  recep_correo:{tag:'Recepción · correo', say:'Claro. ¿A qué correo y a nombre de quién? Así cuando le llame ya sabe de qué va.', note:'Anota el correo en la Ficha. Envía el correo de presentación de la pestaña Mensajes y vuelve a llamar en 48 horas preguntando por el gerente y por el correo.', opts:[
+    {t:'Me da el correo', n:'fin_correo', c:'win'},
+    {t:'No me lo da', n:'fin_recepcion'}
+  ]},
+  recep_bloqueo:{tag:'Recepción · bloqueo', say:'Lo entiendo. No es para venderle nada por teléfono, es para proponerle una reunión breve de diagnóstico. ¿Me dices cómo se llama y cuándo le pillo mejor? Si prefiere que no le llamemos, lo anoto.', note:'Si piden no volver a llamar, se respeta y se marca No contactar.', opts:[
+    {t:'Me da nombre o franja', n:'fin_localizado', c:'win'},
+    {t:'Me pasa', n:'apertura', c:'win', dec:true},
+    {t:'Sigue sin pasar', n:'fin_recepcion'},
+    {t:'Piden no volver a llamar', n:'fin_nocontactar', c:'obj'}
+  ]},
+  otro:{tag:'Otra persona del equipo', say:'Hola, soy [setter], de BuzzBlend. Busco a [decisor], ¿me puedes pasar con él o decirme cuándo le pillo mejor?', note:'El objetivo es solo llegar a quien decide. No cuentes el servicio.', opts:[
+    {t:'Me pasa', n:'apertura', c:'win', dec:true},
+    {t:'No está, me da franja o contacto', n:'fin_localizado', c:'win'},
+    {t:'No me da nada', n:'fin_recepcion'}
+  ]},
+  apertura:{tag:'Apertura con permiso', say:'Hola, [decisorPila], soy [setter], de BuzzBlend. Te llamo en frío, así que te robo 30 segundos y me dices si tiene sentido seguir, ¿vale?', note:'Después de la pregunta, calla y espera. Decir que es en frío baja la guardia.', opts:[
+    {t:'Vale, dime', n:'gancho', c:'win'},
+    {t:'Estoy liado, dímelo rápido', n:'obj_liado', c:'obj'},
+    {t:'No me interesa', n:'obj_nointeresa', c:'obj'},
+    {t:'¿De dónde has sacado mi teléfono?', n:'obj_datos', c:'obj'},
+    {t:'Ahora no puedo, llámame otro día', n:'fin_recall', c:'warn'}
+  ]},
+  gancho:{tag:'Motivo en una pregunta', say:'[senalfrase]Trabajamos con empresas de [sector] de vuestro tamaño. Antes de tocar ninguna herramienta, hacemos un diagnóstico de qué tareas dependen de una sola persona, se hacen a mano o viven fuera del programa de gestión. ¿Os pasa algo de eso en [empresa]?', note:'Si tienes una señal en la Ficha, sale al principio. Pregunta y escucha.', opts:[
+    {t:'Sí, algo hay', n:'cualifica', c:'win'},
+    {t:'Ya tenemos un ERP, está todo automatizado', n:'obj_erp', c:'obj'},
+    {t:'Llevamos trabajando así toda la vida', n:'obj_siempre', c:'obj'},
+    {t:'Ya nos lo lleva alguien', n:'obj_proveedor', c:'obj'},
+    {t:'No tengo tiempo', n:'obj_tiempo', c:'obj'},
+    {t:'Mándame un correo y lo miro', n:'obj_correo', c:'obj'},
+    {t:'¿Qué vendéis exactamente?', n:'obj_que', c:'obj'},
+    {t:'¿Cuánto cuesta?', n:'obj_precio', c:'obj'},
+    {t:'No me interesa', n:'obj_nointeresa', c:'obj'}
+  ]},
+  cualifica:{tag:'Cualificar', say:'¿Cuántas personas sois más o menos? ¿Dónde se os va más tiempo, en pedidos, facturación, almacén, planificación o administración? Y si esto lo vierais en una reunión, ¿lo verías tú o lo lleva el director de operaciones?', note:'Anota en la Ficha empleados y el dolor con sus palabras. Con esto sabes si encaja y quién tiene que estar en la reunión.', opts:[
+    {t:'Encaja y decide él o ella', n:'propuesta', c:'win'},
+    {t:'Encaja, pero decide también otra persona', n:'otro_decisor', c:'win'},
+    {t:'Viene con la solución decidida y quiere saltarse el diagnóstico', n:'solucion', c:'obj'},
+    {t:'No encaja (muy pequeña, sin dolor o no es B2B)', n:'fin_noencaja'}
+  ]},
+  otro_decisor:{tag:'Que esté quien decide', say:'Tiene sentido que esté también [la otra persona]. Así lo ve de primera mano y no tienes que contárselo tú. ¿Os viene bien a los dos [dia] por la mañana o mejor por la tarde?', note:'Anota en la Ficha quién asistirá. Una cita sin quien decide no es una cita válida.', opts:[
+    {t:'Aceptan', n:'agendar', c:'win'},
+    {t:'Primero lo tiene que hablar', n:'obj_socio', c:'obj'}
+  ]},
+  solucion:{tag:'Viene con la solución', say:'Te entiendo. Nosotros siempre empezamos por el diagnóstico, porque cuando se salta, el proyecto acaba costando más de lo previsto. Si quieres, lo vemos 40 minutos y decides con datos.', note:'BuzzBlend no trabaja proyectos que se saltan la auditoría. Si insiste en ir directo a la herramienta, no se agenda.', opts:[
+    {t:'Acepta empezar por el diagnóstico', n:'propuesta', c:'win'},
+    {t:'Insiste en saltarse el diagnóstico', n:'fin_noencaja'}
+  ]},
+  propuesta:{tag:'Proponer la reunión', say:'Te propongo una cosa. Una reunión de diagnóstico de unos 40 minutos con [consultor], sin coste, en la que vemos dónde se os va el tiempo y si tiene sentido trabajar juntos. Si no lo tiene, te lo decimos. ¿Te va mejor [dia] por la mañana o por la tarde?', note:'Ofrece siempre dos opciones concretas. Ten la agenda de BuzzBlend abierta.', opts:[
+    {t:'Acepta', n:'agendar', c:'win'},
+    {t:'Lo tengo que hablar con mi socio', n:'obj_socio', c:'obj'},
+    {t:'Mándame información primero', n:'obj_correo', c:'obj'},
+    {t:'¿Cuánto cuesta?', n:'obj_precio', c:'obj'},
+    {t:'No tengo tiempo', n:'obj_tiempo', c:'obj'},
+    {t:'Ahora no es el momento', n:'obj_momento', c:'obj'}
+  ]},
+  agendar:{tag:'Cerrar la cita', say:'Perfecto, te lo dejo reservado [dia] a las [hora]. ¿A qué correo te envío la invitación? ¿Te parece bien que el día antes te mande un recordatorio por WhatsApp a este número? Y para que [consultor] llegue preparado, ¿qué es lo primero que te gustaría resolver?', note:'Pasa a la pestaña Agendar la cita y completa la lista antes de colgar.', opts:[
+    {t:'Cita cerrada', n:'fin_cita', c:'win'}
+  ]},
+  obj_liado:{tag:'«Estoy liado, dímelo rápido»', say:'Vale, en 20 segundos. Ayudamos a empresas de [sector] a ver qué tareas dependen de una sola persona o se hacen a mano. ¿Os pasa algo así?', note:'Respuesta de BuzzBlend. Te da 20 segundos, aprovéchalos con una pregunta.', opts:[
+    {t:'Sí', n:'propuesta_corta', c:'win'},
+    {t:'Ahora no, llámame en otro momento', n:'fin_recall', c:'warn'},
+    {t:'No', n:'obj_nointeresa', c:'obj'}
+  ]},
+  propuesta_corta:{tag:'Propuesta corta', say:'¿Te parece que lo veamos con calma 40 minutos [dia]?', note:'', opts:[
+    {t:'Acepta', n:'agendar', c:'win'},
+    {t:'Pone otra objeción', n:'propuesta', c:'warn'}
+  ]},
+  obj_nointeresa:{tag:'«No me interesa»', say:'Lo entiendo. No quiero insistirte si no tiene sentido. ¿Es porque ya tenéis esos procesos bien resueltos o porque ahora no es una prioridad? ¿Cuál de las dos se acerca más a lo vuestro?', note:'Respuesta de BuzzBlend. Si es «no es prioridad», pregunta cuándo lo será y fija el seguimiento.', opts:[
+    {t:'Ahora no es prioridad', n:'obj_momento', c:'warn'},
+    {t:'Lo tienen resuelto, pero abre la puerta', n:'cualifica', c:'win'},
+    {t:'No le interesa, de verdad', n:'fin_nointeresa'},
+    {t:'Pide no volver a llamar', n:'fin_nocontactar', c:'obj'}
+  ]},
+  obj_erp:{tag:'«Ya tenemos un ERP»', say:'Perfecto. No buscamos sustituir lo que ya funciona. Lo que revisamos es cómo se trabaja alrededor de esas herramientas y si los procesos están bien conectados. ¿Hay alguna tarea que siga haciéndose fuera del sistema?', note:'Respuesta de BuzzBlend. Cree que vendemos tecnología.', opts:[
+    {t:'Sí, alguna hay', n:'cualifica', c:'win'},
+    {t:'No, todo está dentro', n:'fin_nointeresa'}
+  ]},
+  obj_siempre:{tag:'«Llevamos así toda la vida»', say:'Y os ha funcionado, por eso seguís aquí. La pregunta es si os va a servir igual con más volumen o si mañana falta la persona que lo sabe todo. ¿Qué pasaría si eso se parara una semana?', note:'Busca la tarea que depende de una sola persona.', opts:[
+    {t:'Reconoce el riesgo', n:'propuesta', c:'win'},
+    {t:'No lo ve', n:'fin_nointeresa'}
+  ]},
+  obj_proveedor:{tag:'«Ya nos lo lleva alguien»', say:'Genial, entonces ya sabes de lo que hablo. El diagnóstico no sustituye a nadie, es una segunda mirada de cómo trabaja la empresa por dentro. Muchas veces sirve para que vuestro proveedor tenga una hoja de ruta más clara. ¿Lo vemos 40 minutos?', note:'Nunca hablar mal de su proveedor.', opts:[
+    {t:'Acepta', n:'agendar', c:'win'},
+    {t:'No lo necesita', n:'fin_nointeresa'}
+  ]},
+  obj_tiempo:{tag:'«No tengo tiempo»', say:'Precisamente por eso te llamo. Las empresas que no tienen tiempo suelen ser las que más horas pierden en tareas que se pueden ordenar. Son 40 minutos y te los adaptamos. ¿Mejor a primera hora o a última?', note:'', opts:[
+    {t:'Acepta', n:'agendar', c:'win'},
+    {t:'Pide que le llame más adelante', n:'fin_recall', c:'warn'},
+    {t:'No', n:'fin_nointeresa'}
+  ]},
+  obj_correo:{tag:'«Mándame un correo»', say:'Te lo mando ahora mismo. Para que no sea un correo más, ¿qué te interesaría ver, la parte de administración, la de operaciones o la de herramientas? Y te llamo [dia] a esta hora para ver qué te ha parecido, ¿te parece?', note:'Anota el correo y el interés en la Ficha. Envía el correo de presentación de Mensajes y fija día y hora en Volver a llamar.', opts:[
+    {t:'Me da el correo y acepta la llamada', n:'fin_correo', c:'win'},
+    {t:'Al final acepta la reunión', n:'agendar', c:'win'},
+    {t:'No quiere nada', n:'fin_nointeresa'}
+  ]},
+  obj_que:{tag:'«¿Qué vendéis exactamente?»', say:'Primero, un diagnóstico de cómo trabaja la empresa. Si tiene sentido, una auditoría con la hoja de ruta, y después ayudamos a implantarla. Pero eso se decide en la reunión, no por teléfono.', note:'', opts:[
+    {t:'Le encaja', n:'cualifica', c:'win'},
+    {t:'No le interesa', n:'fin_nointeresa'}
+  ]},
+  obj_precio:{tag:'«¿Cuánto cuesta?»', say:'La reunión de diagnóstico no tiene coste. Lo que venga después depende del tamaño de la empresa y de lo que salga en el diagnóstico, y eso te lo explica [consultor] con datos de tu empresa. Lo primero es ver si tiene sentido.', note:'No des cifras. Pendiente de BuzzBlend si el setter puede decir «desde 3.000 euros».', opts:[
+    {t:'Acepta la reunión', n:'agendar', c:'win'},
+    {t:'Insiste en saber el precio', n:'fin_recall', c:'warn'},
+    {t:'Le parece caro sin saberlo', n:'fin_nointeresa'}
+  ]},
+  obj_socio:{tag:'«Lo tengo que hablar con mi socio»', say:'Tiene todo el sentido. ¿Por qué no lo veis los dos en la reunión? Así lo escucha de primera mano y no tienes que contárselo tú. ¿Os viene bien a los dos [dia]?', note:'Respuesta en línea con BuzzBlend, que pide siempre que esté el decisor.', opts:[
+    {t:'Aceptan los dos', n:'agendar', c:'win'},
+    {t:'Lo hablan y me llama o le llamo', n:'fin_recall', c:'warn'}
+  ]},
+  obj_momento:{tag:'«Ahora no es el momento»', say:'Lo entiendo. ¿Cuándo crees que tendría sentido verlo, después de [algún cierre o temporada]? Te llamo entonces y lo vemos con calma.', note:'Fija una fecha concreta en Volver a llamar.', opts:[
+    {t:'Me da una fecha', n:'fin_recall', c:'warn'},
+    {t:'Acepta la reunión ahora', n:'agendar', c:'win'},
+    {t:'No', n:'fin_nointeresa'}
+  ]},
+  obj_datos:{tag:'«¿De dónde habéis sacado mi teléfono?»', say:'De los datos públicos de la empresa. Si prefieres que no os volvamos a llamar, lo anoto ahora mismo y no os molestamos más.', note:'Si lo pide, No contactar en la guía y en el CRM ese mismo día.', opts:[
+    {t:'Sigue la conversación', n:'gancho', c:'win'},
+    {t:'Pide no volver a llamar', n:'fin_nocontactar', c:'obj'}
+  ]},
+  fin_cita:{end:'cita', note:'Completa la lista de Agendar la cita y envía la confirmación.'},
+  fin_recall:{end:'recall', note:'Fija día y hora en Volver a llamar antes de seguir.'},
+  fin_correo:{end:'correo', note:'Envía el correo de presentación y fija el siguiente intento en 48 horas.'},
+  fin_localizado:{end:'localizado', note:'Anota nombre, franja y contacto en la Ficha y fija el siguiente intento.'},
+  fin_recepcion:{end:'recepcion', note:'Prueba en otra franja, a primera hora o a última.'},
+  fin_nointeresa:{end:'nointeresa', note:'Anota el motivo. Vuelve a la base en 3 o 4 meses.'},
+  fin_noencaja:{end:'noencaja', note:'Anota el motivo en la Ficha y en el CRM.'},
+  fin_nocontactar:{end:'nocontactar', note:'Márcalo hoy en el CRM. No se vuelve a llamar ni escribir.'},
+  fin_buzon:{end:'buzon', note:'No dejes el discurso. Si dejas mensaje, solo tu nombre, BuzzBlend y que volverás a llamar.'},
+  fin_nocontesta:{end:'nocontesta', note:'Siguiente intento según la secuencia.'},
+  fin_erroneo:{end:'erroneo', note:'Corrige el teléfono en el CRM si encuentras el bueno.'}
+};
+let hist = ['start'];
+let callObj = [];
+let callDec = false;
+let callLogged = false;
+function restartFlow(){ hist=['start']; callObj=[]; callDec=false; callLogged=false; renderFlow(); }
+function flowBack(){ if(hist.length>1){ hist.pop(); callLogged=false; renderFlow(); } }
+function flowGo(i){
+  const node=FLOW[hist[hist.length-1]]; const o=node.opts[i]; if(!o) return;
+  if(o.dec) callDec=true;
+  if(o.n.indexOf('obj_')===0 && callObj.indexOf(o.n)===-1) callObj.push(o.n);
+  hist.push(o.n); renderFlow(); window.scrollTo({top:document.getElementById('tab-llamada').offsetTop-140, behavior:'smooth'});
+}
+function flowJump(id){ if(id.indexOf('obj_')===0 && callObj.indexOf(id)===-1) callObj.push(id); hist.push(id); goTab('llamada'); renderFlow(); }
+function sayText(node){
+  let t=node.say||'';
+  const s=(F.senal||'').trim();
+  t=t.replace('[senalfrase]', s ? s.charAt(0).toUpperCase()+s.slice(1).replace(/([^.!?])$/,'$1.')+' ' : '');
+  return fill(t);
+}
+function renderFlow(){
+  const c=document.getElementById('flow-container'); if(!c) return;
+  const id=hist[hist.length-1]; const node=FLOW[id];
+  let h='';
+  if(node.end){
+    const r=RES[node.end];
+    h+='<div class="flow-card flow-end"><div class="flow-tag">Final de la llamada</div><h3 style="margin-top:0;">'+esc(r.lbl)+'</h3><p class="flow-note">'+esc(node.note||'')+'</p>';
+    h+='<p class="flow-note">Habló con quien decide · <b>'+(callDec?'Sí':'No')+'</b>'+(callObj.length?' · Objeciones · '+esc(callObj.map(o=>FLOW[o].tag.replace(/[«»]/g,'')).join(', ')):'')+'</p>';
+    h+='<div class="send-row">'+(callLogged?'<span class="pv-badge">✓ Llamada registrada</span>':'<button class="btn" onclick="logCall(\''+node.end+'\')">Registrar la llamada</button>');
+    if(node.end==='cita') h+='<button class="btn ghost" onclick="goTab(\'agendar\')">Ir a Agendar la cita</button>';
+    if(['recall','correo','localizado','recepcion','buzon','nocontesta'].indexOf(node.end)>-1) h+='<button class="btn ghost" onclick="goTab(\'volver\')">Fijar el siguiente intento</button>';
+    if(node.end==='correo') h+='<button class="btn ghost" onclick="goTab(\'mensajes\')">Ver el correo</button>';
+    h+='</div></div>';
+  } else {
+    h+='<div class="flow-card"><div class="flow-tag">'+esc(node.tag)+'</div>';
+    if(node.say) h+='<div class="flow-script">'+esc(sayText(node))+'</div>';
+    if(node.note) h+='<div class="flow-note">'+esc(node.note)+'</div>';
+    h+='<div class="flow-options">'+node.opts.map((o,i)=>'<button class="flow-opt '+(o.c||'')+'" onclick="flowGo('+i+')">'+esc(o.t)+'</button>').join('')+'</div></div>';
+  }
+  h+='<div class="flow-navrow">'+(hist.length>1?'<button class="flow-back" onclick="flowBack()">← Atrás</button>':'')+'<button class="flow-restart" onclick="restartFlow()">↺ Reiniciar</button></div>';
+  c.innerHTML=h;
+}
+function logCall(res){
+  const r=RES[res]; const now=new Date();
+  CALLS.push({ts:now.toISOString(), ficha:curId, empresa:F.empresa||'(sin nombre)', sector:F.sector||'', setter:S.setter||'', turno:S.turno||'', res:res, dec:callDec, obj:callObj.slice()});
+  writeJSON('calls', CALLS);
+  F.intentos=String((parseInt(F.intentos,10)||0)+1);
+  F.estado=r.estado;
+  if(callDec) F.hablado='Quien decide';
+  saveFichas(); bindAll(); callLogged=true; renderFlow(); refreshAll();
+}
+
+// ---------- Objeciones (acceso rápido) ----------
+function renderObjList(){
+  const ids=Object.keys(FLOW).filter(k=>k.indexOf('obj_')===0);
+  document.getElementById('obj-list').innerHTML=ids.map(k=>'<button class="flow-opt obj" onclick="flowJump(\''+k+'\')">'+esc(FLOW[k].tag)+'</button>').join('')+
+  '<button class="flow-opt warn" onclick="flowJump(\'solucion\')">Viene con la solución decidida</button><button class="flow-opt warn" onclick="flowJump(\'recep_bloqueo\')">Recepción · no pasamos llamadas comerciales</button>';
+}
+
+// ---------- Agendar ----------
+function renderAgendar(){
+  const al=document.getElementById('agenda-link');
+  al.innerHTML = AGENDA ? '<a class="btn" href="'+AGENDA+'" target="_blank" rel="noopener">Abrir la agenda de BuzzBlend</a>' : '<span class="pv-badge">Enlace de la agenda de BuzzBlend pendiente</span>';
+  const items=[
+    ['Empresa B2B del perfil de tamaño y sector', !!(F.sector && F.empleados)],
+    ['Dolor anotado con sus palabras', !!(F.dolor||'').trim()],
+    ['Asiste quien decide', !!(F.asisten||'').trim() || F.hablado==='Quien decide'],
+    ['Día y hora cerrados en la agenda', !!(F.citaFecha && F.citaHora)],
+    ['Correo para la invitación', !!(F.email||'').trim()],
+    ['Permiso para el recordatorio', F.permisoWA==='Sí' || !!(F.email||'').trim()],
+    ['Sabe que son unos 40 minutos, sin coste y sin precio', null],
+    ['Qué quiere resolver primero', !!(F.resolver||'').trim()]
+  ];
+  document.getElementById('cita-check').innerHTML=items.map(it=>'<li><span class="box" style="'+(it[1]?'background:var(--gold);border-color:var(--gold);':'')+'"></span> '+esc(it[0])+(it[1]===false?' <span style="color:var(--red);font-size:.78rem;">· falta en la Ficha</span>':'')+'</li>').join('');
+  document.getElementById('cita-say').textContent=fill('Perfecto, te lo dejo reservado [dia] a las [hora]. ¿A qué correo te envío la invitación? ¿Te parece bien que el día antes te mande un recordatorio por WhatsApp a este número? Y para que [consultor] llegue preparado, ¿qué es lo primero que te gustaría resolver?');
+  document.getElementById('cita-nota').textContent=notaConsultor();
+  const conf=msgConfirmacion();
+  document.getElementById('cita-conf').textContent=conf.body;
+  document.getElementById('cita-conf-btns').innerHTML=sendBtns(conf, 'conf');
+}
+function notaConsultor(){
+  return 'Cita de diagnóstico · '+(F.empresa||'[empresa]')+
+    '\nDía · '+(F.citaFecha?fechaLarga(F.citaFecha):'[día]')+' a las '+(F.citaHora||'[hora]')+
+    '\nSector · '+(F.sector||'—')+' · Empleados · '+(F.empleados||'—')+' · Provincia · '+(F.provincia||'—')+
+    '\nDecide · '+(F.decisor||'—')+(F.cargo?' ('+F.cargo+')':'')+
+    '\nAsisten · '+(F.asisten||'—')+
+    '\nDolor · '+((F.dolor||'').trim()||'—')+
+    '\nQuiere resolver primero · '+((F.resolver||'').trim()||'—')+
+    '\nSeñal · '+((F.senal||'').trim()||'—')+
+    '\nContacto · '+[F.email,F.movil].filter(Boolean).join(' · ')+
+    '\nAgendada por · '+(S.setter||'—')+' ('+(S.turno||'—')+')';
+}
+
+// ---------- Mensajes ----------
+function firma(){ return (S.setter||'[tu nombre]')+'\nBuzzBlend'+(FIRMA_EMAIL?'\n'+FIRMA_EMAIL:''); }
+function msgConfirmacion(){
+  return {subject:'Reunión de diagnóstico con BuzzBlend · '+(F.empresa||''), body:fill('Hola, [decisorPila]. Gracias por tu tiempo. Te confirmo la reunión de diagnóstico con [consultor] el [dia] a las [hora], de unos 40 minutos y sin coste. Te llega ahora la invitación al correo.\n\nVeremos [resolver] y dónde se os va más tiempo en [empresa].\n\nUn saludo,\n')+firma()};
+}
+function MSGS(){ return [
+  {id:'presenta', t:'Correo de presentación, tras «mándame un correo»', subject:'Lo que hablamos por teléfono · BuzzBlend', body:fill('Hola, [decisorPila].\n\nComo te comentaba, en BuzzBlend ayudamos a empresas de [sector] a ver qué tareas dependen de una sola persona, se hacen a mano o viven fuera del programa de gestión, y a ordenarlas antes de gastar en más herramientas.\n\nEmpezamos siempre por una reunión de diagnóstico de unos 40 minutos, sin coste. Si no tiene sentido trabajar juntos, te lo decimos.\n\nAlgunos ejemplos de lo que hacemos están en buzzblend.es, como los casos de RevSuite y Grupo SICO.\n\nTe llamo en un par de días para ver qué te ha parecido.\n\nUn saludo,\n')+firma()},
+  {id:'recep', t:'Correo pedido por recepción', subject:'Para '+((F.decisor||'').trim()||'la gerencia')+' · BuzzBlend', body:fill('Hola, [decisorPila].\n\nSoy [setter], de BuzzBlend. Te he llamado hoy y me han indicado que te escriba.\n\nTrabajamos con empresas de [sector] para revisar cómo se organizan sus procesos de administración y operaciones. Me gustaría proponerte una reunión de diagnóstico de unos 40 minutos, sin coste.\n\nTe llamo en un par de días. Si prefieres, respóndeme con el mejor día y hora.\n\nUn saludo,\n')+firma()},
+  msgConfirmacion(),
+  {id:'recuerda', t:'Recordatorio el día antes', subject:'Mañana, reunión de diagnóstico con BuzzBlend', body:fill('Hola, [decisorPila]. Te recuerdo que mañana, [dia], a las [hora] tienes la reunión de diagnóstico con [consultor]. Si te surge algo, dímelo y lo cambiamos. Un saludo, [setter], de BuzzBlend.')},
+  {id:'noshow', t:'Si no se presenta', subject:'Te esperábamos en la reunión · BuzzBlend', body:fill('Hola, [decisorPila]. Te esperábamos hoy en la reunión de diagnóstico. Me imagino que se ha complicado el día. ¿Te va bien que la movamos al [día nuevo] o al [otro día]? Un saludo, [setter], de BuzzBlend.')}
+].map((m,i)=>{ if(!m.t) m.t='Confirmación de la cita, al momento'; if(!m.id) m.id='conf2'; return m; }); }
+function sendBtns(m, id){
+  const tel=(F.movil||'').replace(/\D/g,''); const telWA=tel? (tel.length===9?'34'+tel:tel):'';
+  let h='<button class="btn ghost" onclick="copyText(\''+id+'\')">Copiar</button>';
+  if(telWA && F.permisoWA==='Sí') h+='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+telWA+'?text='+encodeURIComponent(m.body)+'">WhatsApp</a>';
+  if((F.email||'').trim()) h+='<a class="btn mail" href="mailto:'+encodeURIComponent(F.email.trim())+'?subject='+encodeURIComponent(m.subject||'')+'&body='+encodeURIComponent(m.body)+'">Correo</a>';
+  if(!(telWA && F.permisoWA==='Sí') && !(F.email||'').trim()) h+='<span class="flow-note" style="margin:0;align-self:center;">Sin correo ni WhatsApp autorizado en la Ficha</span>';
+  return h;
+}
+let MSGCACHE={};
+function renderMsgs(){
+  const list=MSGS(); MSGCACHE={conf:msgConfirmacion()};
+  document.getElementById('msgs').innerHTML=list.map(m=>{ MSGCACHE[m.id]=m; return '<h3>'+esc(m.t)+'</h3>'+(m.subject?'<div class="flow-note" style="margin:6px 0 0;">Asunto · '+esc(m.subject)+'</div>':'')+'<div class="send-msg">'+esc(m.body)+'</div><div class="send-row">'+sendBtns(m, m.id)+'</div>'; }).join('');
+}
+function copyText(id){ const m=MSGCACHE[id]||msgConfirmacion(); copyStr(m.body); }
+function copyEl(id){ copyStr(document.getElementById(id).textContent); }
+function copyStr(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiado'),()=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); toast('Copiado'); }); }
+function toast(t){ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.style.cssText='position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--gold);color:#060606;padding:9px 18px;border-radius:6px;font-weight:600;z-index:99;font-size:.85rem;'; document.body.appendChild(el);} el.textContent=t; el.style.display='block'; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',1400); }
+
+// ---------- Volver a llamar ----------
+function renderVolver(){
+  const g=document.getElementById('gcal');
+  if(F.proxFecha && F.proxHora){
+    const st=F.proxFecha.replace(/-/g,'')+'T'+F.proxHora.replace(':','')+'00';
+    const [hh,mm]=F.proxHora.split(':').map(Number); const e=new Date(2000,0,1,hh,mm+15);
+    const en=F.proxFecha.replace(/-/g,'')+'T'+pad(e.getHours())+pad(e.getMinutes())+'00';
+    g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Llamar a '+(F.empresa||'empresa')+' · BuzzBlend')+'&dates='+st+'/'+en+'&details='+encodeURIComponent((F.proxMotivo||'Seguimiento')+'\nDecide · '+(F.decisor||'—')+'\nTeléfono · '+(F.telefono||'—')+(F.extension?' ext. '+F.extension:''));
+    g.style.opacity=1; g.style.pointerEvents='auto';
+  } else { g.href='#'; g.style.opacity=.4; g.style.pointerEvents='none'; }
+  const hoy=hoyISO();
+  const rows=Object.keys(FICHAS).map(id=>({id, f:FICHAS[id]})).filter(x=>x.f.proxFecha && ['No interesa','No encaja','No contactar','Cita agendada'].indexOf(x.f.estado)===-1).sort((a,b)=>(a.f.proxFecha+(a.f.proxHora||'')).localeCompare(b.f.proxFecha+(b.f.proxHora||'')));
+  document.getElementById('recall-list').innerHTML = rows.length ? '<table><thead><tr><th>Cuándo</th><th>Empresa</th><th>Motivo</th><th></th></tr></thead><tbody>'+rows.map(x=>{ const late=x.f.proxFecha<hoy, today=x.f.proxFecha===hoy; return '<tr><td class="label" style="color:'+(late?'var(--red)':today?'var(--gold)':'inherit')+'">'+esc(fechaLarga(x.f.proxFecha))+' '+esc(x.f.proxHora||'')+(late?' · atrasado':today?' · hoy':'')+'</td><td>'+esc(x.f.empresa||'(sin nombre)')+'</td><td>'+esc(x.f.proxMotivo||'')+'</td><td><button class="btn ghost" onclick="abrirFicha(\''+x.id+'\')">Abrir</button></td></tr>'; }).join('')+'</tbody></table>' : '<p class="flow-note">No tienes seguimientos con fecha.</p>';
+}
+function renderHoy(){
+  const hoy=hoyISO();
+  const pend=Object.keys(FICHAS).filter(id=>FICHAS[id].proxFecha && FICHAS[id].proxFecha<=hoy && ['No interesa','No encaja','No contactar','Cita agendada'].indexOf(FICHAS[id].estado)===-1).length;
+  const citasMan=Object.keys(FICHAS).filter(id=>{ const f=FICHAS[id]; if(!f.citaFecha) return false; const d=new Date(); d.setDate(d.getDate()+1); const m=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); return f.citaFecha===m; }).length;
+  const box=document.getElementById('hoy-box');
+  box.innerHTML=(pend||citasMan)?'<div class="callout"><strong>Hoy primero.</strong> '+(pend?pend+' seguimiento'+(pend>1?'s':'')+' para hoy o atrasado'+(pend>1?'s':'')+'. ':'')+(citasMan?citasMan+' cita'+(citasMan>1?'s':'')+' mañana para recordar.':'')+' <a href="#" onclick="goTab(\'volver\');return false;">Ver</a></div>':'';
+}
+
+// ---------- Informe ----------
+function rango(){ const r=document.querySelector('input[name="rango"]:checked'); return r?r.value:'hoy'; }
+function callsEnRango(){
+  const r=rango(); const hoy=hoyISO(); const lim=new Date(); lim.setDate(lim.getDate()-6); lim.setHours(0,0,0,0);
+  return CALLS.filter(c=>{ const d=new Date(c.ts); const iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); return r==='todo' || (r==='hoy' ? iso===hoy : d>=lim); });
+}
+function stats(list){
+  const s={n:list.length, conv:0, dec:0, cita:0, res:{}, obj:{}, franja:{}};
+  list.forEach(c=>{ const r=RES[c.res]||{}; if(r.conv) s.conv++; if(c.dec) s.dec++; if(c.res==='cita') s.cita++; s.res[c.res]=(s.res[c.res]||0)+1; (c.obj||[]).forEach(o=>s.obj[o]=(s.obj[o]||0)+1); const h=new Date(c.ts).getHours(); s.franja[h]=(s.franja[h]||0)+1; });
+  return s;
+}
+function pct(a,b){ return b? Math.round(a/b*100)+' %' : '—'; }
+function renderInforme(){
+  const list=callsEnRango(); const s=stats(list);
+  let h='<div class="grid-5">'+[[s.n,'Llamadas'],[s.conv,'Conversaciones'],[s.dec,'Con quien decide'],[s.cita,'Citas'],[pct(s.cita,s.dec),'Citas sobre decisores']].map(x=>'<div class="stat"><div class="num">'+x[0]+'</div><div class="lbl">'+x[1]+'</div></div>').join('')+'</div>';
+  if(s.n){
+    h+='<div class="informe-section"><h3>Resultados</h3>'+Object.keys(s.res).sort((a,b)=>s.res[b]-s.res[a]).map(k=>bar(RES[k]?RES[k].lbl:k, s.res[k], s.n)).join('')+'</div>';
+    const hrs=Object.keys(s.franja).map(Number).sort((a,b)=>a-b);
+    h+='<div class="informe-section"><h3>Llamadas por franja</h3>'+hrs.map(x=>bar(pad(x)+':00 a '+pad(x+1)+':00', s.franja[x], s.n)).join('')+'</div>';
+    const ok=Object.keys(s.obj); if(ok.length) h+='<div class="informe-section"><h3>Objeciones</h3>'+ok.sort((a,b)=>s.obj[b]-s.obj[a]).map(k=>bar((FLOW[k]?FLOW[k].tag:k).replace(/[«»]/g,''), s.obj[k], s.n)).join('')+'</div>';
+    h+='<div class="lectura"><strong>Lectura.</strong> '+lectura(s)+'</div>';
+  } else h+='<p class="flow-note" style="margin-top:14px;">Todavía no hay llamadas registradas en este periodo.</p>';
+  document.getElementById('informe-output').innerHTML=h;
+  document.getElementById('calls-list').innerHTML = list.length ? '<table><thead><tr><th>Hora</th><th>Empresa</th><th>Resultado</th><th>Decisor</th></tr></thead><tbody>'+list.slice().reverse().map(c=>{ const d=new Date(c.ts); return '<tr><td class="label">'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'</td><td>'+esc(c.empresa)+'</td><td>'+esc(RES[c.res]?RES[c.res].lbl:c.res)+'</td><td>'+(c.dec?'Sí':'No')+'</td></tr>'; }).join('')+'</tbody></table>' : '';
+}
+function bar(name, n, tot){ const p=tot?Math.round(n/tot*100):0; return '<div class="barrow"><span class="name">'+esc(name)+'</span><span class="bar-bg"><span class="bar-fill" style="display:block;width:'+p+'%"></span></span><span class="pct">'+n+'</span></div>'; }
+function lectura(s){
+  const t=[];
+  if(s.n && s.conv/s.n<0.25) t.push('Pocas llamadas acaban en conversación. Prueba otras franjas, sobre todo a primera hora y a última.');
+  if(s.conv && s.dec/s.conv<0.35) t.push('Muchas conversaciones no llegan a quien decide. Lleva su nombre antes de llamar y pide por él.');
+  if(s.dec>=3 && s.cita/s.dec<0.15) t.push('Llegas a quien decide pero cuesta agendar. Repasa las objeciones más repetidas y ofrece siempre dos opciones de día.');
+  if(!t.length) t.push('Sigue así. Revisa las objeciones más repetidas con tu responsable en la revisión semanal.');
+  return t.join(' ');
+}
+function resumenTexto(){
+  const list=callsEnRango(); const s=stats(list); const r=rango();
+  const per=r==='hoy'?'hoy, '+fechaLarga(hoyISO()):r==='semana'?'los últimos 7 días':'todo el periodo';
+  let t='Resumen del turno · BuzzBlend\n'+(S.setter||'[tu nombre]')+' · '+(S.turno||'')+' · '+per+'\n\n';
+  t+='Llamadas · '+s.n+'\nConversaciones · '+s.conv+'\nCon quien decide · '+s.dec+'\nCitas agendadas · '+s.cita+'\n';
+  const citas=list.filter(c=>c.res==='cita'); if(citas.length) t+='\nCitas\n'+citas.map(c=>'· '+c.empresa).join('\n')+'\n';
+  const ok=Object.keys(s.obj); if(ok.length) t+='\nObjeciones más repetidas\n'+ok.sort((a,b)=>s.obj[b]-s.obj[a]).slice(0,3).map(k=>'· '+FLOW[k].tag.replace(/[«»]/g,'')+' ('+s.obj[k]+')').join('\n')+'\n';
+  return t;
+}
+function waInforme(){ window.open('https://wa.me/?text='+encodeURIComponent(resumenTexto()),'_blank','noopener'); }
+function pdfInforme(){
+  if(!window.jspdf){ toast('No se ha podido cargar el PDF'); return; }
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}); const W=210,M=18;
+  doc.setFillColor(6,6,6); doc.rect(0,0,W,34,'F'); doc.setDrawColor(201,168,76); doc.line(0,34,W,34);
+  doc.setTextColor(201,168,76); doc.setFont('times','bold'); doc.setFontSize(11); doc.text('CLOSER SEARCH · BUZZBLEND',M,13);
+  doc.setTextColor(237,231,216); doc.setFontSize(18); doc.text('Informe del turno',M,25);
+  let y=46; doc.setTextColor(30,30,30); doc.setFont('helvetica','normal'); doc.setFontSize(10.5);
+  const lines=doc.splitTextToSize(resumenTexto(), W-2*M);
+  const list=callsEnRango();
+  lines.forEach(l=>{ if(y>280){doc.addPage(); y=20;} doc.text(l,M,y); y+=5.6; });
+  y+=4; doc.setFont('helvetica','bold'); doc.text('Llamadas registradas',M,y); y+=6; doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
+  list.forEach(c=>{ if(y>282){doc.addPage(); y=20;} const d=new Date(c.ts); doc.text(pad(d.getHours())+':'+pad(d.getMinutes())+'  '+(c.empresa||'').slice(0,48)+'  ·  '+(RES[c.res]?RES[c.res].lbl:c.res)+(c.dec?'  ·  decisor':''),M,y); y+=5; });
+  doc.save('BuzzBlend-turno-'+(S.setter||'setter').replace(/\s+/g,'-')+'-'+hoyISO()+'.pdf');
+}
+
+// ---------- Fichas y copia ----------
+function fichaTexto(){
+  return 'Empresa · '+(F.empresa||'—')+'\nSector · '+(F.sector||'—')+' · Empleados · '+(F.empleados||'—')+' · Prioridad · '+(F.prioridad||'—')+'\nProvincia · '+(F.provincia||'—')+' · Web · '+(F.web||'—')+
+  '\nTeléfono · '+(F.telefono||'—')+(F.extension?' · Ext. '+F.extension:'')+'\nDecide · '+(F.decisor||'—')+(F.cargo?' ('+F.cargo+')':'')+' · Recepción · '+(F.recepcion||'—')+
+  '\nEstado · '+(F.estado||'—')+' · Intentos · '+(F.intentos||'0')+'\nSeñal · '+((F.senal||'').trim()||'—')+'\nDolor · '+((F.dolor||'').trim()||'—')+
+  (F.citaFecha?'\nCita · '+fechaLarga(F.citaFecha)+' a las '+(F.citaHora||'—')+' con '+(F.consultor||'—'):'')+
+  (F.proxFecha?'\nSiguiente intento · '+fechaLarga(F.proxFecha)+' '+(F.proxHora||'')+' · '+(F.proxMotivo||''):'')+
+  ((F.notas||'').trim()?'\nNotas · '+F.notas.trim():'')+'\nSetter · '+(S.setter||'—');
+}
+function renderFichas(){
+  document.getElementById('export-box').textContent=fichaTexto();
+  const q=(document.getElementById('buscar').value||'').toLowerCase();
+  const ids=Object.keys(FICHAS).filter(id=>(FICHAS[id].empresa||'').trim() && (FICHAS[id].empresa||'').toLowerCase().indexOf(q)>-1).sort((a,b)=>(FICHAS[b].actualizada||'').localeCompare(FICHAS[a].actualizada||''));
+  document.getElementById('fichas-list').innerHTML = ids.length ? '<table><thead><tr><th>Empresa</th><th>Estado</th><th>Intentos</th><th></th></tr></thead><tbody>'+ids.map(id=>{ const f=FICHAS[id]; return '<tr><td class="label">'+esc(f.empresa)+(id===curId?' <span class="estado-badge seguimiento">abierta</span>':'')+'</td><td>'+esc(f.estado||'')+'</td><td>'+esc(f.intentos||'0')+'</td><td style="white-space:nowrap;"><button class="btn ghost" onclick="abrirFicha(\''+id+'\')">Abrir</button> <button class="flow-back" onclick="borrarFicha(\''+id+'\')">Borrar</button></td></tr>'; }).join('')+'</tbody></table>' : '<p class="flow-note">Todavía no hay empresas guardadas.</p>';
+}
+function descargarCopia(){
+  saveFichas();
+  const data={app:'buzzblend-setters', v:1, fecha:new Date().toISOString(), ajustes:S, fichas:FICHAS, llamadas:CALLS};
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+  a.download='BuzzBlend-setters-'+(S.setter||'copia').replace(/\s+/g,'-')+'-'+hoyISO()+'.json'; document.body.appendChild(a); a.click(); a.remove();
+}
+document.getElementById('importFile').addEventListener('change', e=>{
+  const file=e.target.files[0]; if(!file) return; const rd=new FileReader();
+  rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(d.app!=='buzzblend-setters') throw 0;
+    Object.assign(FICHAS, d.fichas||{}); const seen=new Set(CALLS.map(c=>c.ts+c.ficha)); (d.llamadas||[]).forEach(c=>{ if(!seen.has(c.ts+c.ficha)) CALLS.push(c); });
+    writeJSON('fichas',FICHAS); writeJSON('calls',CALLS); if(!S.setter && d.ajustes){ S=d.ajustes; saveAjustes(); }
+    bindAll(); refreshAll(); toast('Copia cargada'); }catch(err){ toast('El archivo no es una copia de esta guía'); } };
+  rd.readAsText(file); e.target.value='';
+});
+
+// ---------- Refresco ----------
+function refreshAll(){
+  const t=currentTab();
+  renderHoy();
+  if(t==='llamada') renderFlow();
+  if(t==='objeciones') renderObjList();
+  if(t==='agendar') renderAgendar();
+  if(t==='volver') renderVolver();
+  if(t==='mensajes') renderMsgs();
+  if(t==='informe') renderInforme();
+  if(t==='exportar') renderFichas();
+}
+bindAll(); renderFlow(); renderObjList(); refreshAll(); updatePageNav();
+
+</script>
+</body>
+</html>

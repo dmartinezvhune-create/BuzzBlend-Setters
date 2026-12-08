@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuzzBlend · Informe operativo para setters · Closer Search</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#060606;
+    --void-soft:#0F0F0F;
+    --void-card:#131313;
+    --line:#242220;
+    --gold:#C9A84C;
+    --gold-soft:#C9A96E;
+    --gold-dim:#8E763A;
+    --ink:#EDE7D8;
+    --ink-dim:#B4AC98;
+    --ink-faint:#807A6C;
+    --radius:6px;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--ink);
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--ink);
+    margin:0 0 .35em 0;
+    line-height:1.15;
+    font-weight:600;
+  }
+  .cinzel{font-family:'Cinzel',serif;}
+  a{color:var(--gold);}
+
+  .shell{display:flex; min-height:100vh;}
+  nav.sidebar{
+    width:256px; flex:0 0 256px;
+    background:var(--void-soft);
+    border-right:1px solid var(--line);
+    color:#C9C3B4;
+    position:sticky; top:0; height:100vh;
+    overflow-y:auto;
+    padding:32px 22px 40px;
+  }
+  .brandmark{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .brandmark svg{width:36px; height:36px; flex:0 0 auto;}
+  .brand-name{font-family:'Cinzel',serif; font-weight:600; font-size:.98rem; color:#fff; letter-spacing:.06em;}
+  .brand-name .search{color:var(--gold);}
+  .brand-tagline{
+    font-size:.65rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--gold-dim); margin:2px 0 6px 48px;
+  }
+  .brand-client{
+    font-size:.72rem; margin:0 0 24px 48px; color:var(--ink-faint);
+  }
+  .brand-client strong{color:var(--gold-soft);}
+  nav.sidebar .nav-group-label{
+    font-size:.66rem; text-transform:uppercase; letter-spacing:.12em;
+    color:var(--ink-faint); margin:22px 0 8px;
+  }
+  nav.sidebar a{
+    display:block; color:#B4AC98; text-decoration:none;
+    font-size:.87rem; padding:6px 0 6px 12px; border-left:2px solid transparent;
+    transition:.15s;
+  }
+  nav.sidebar a:hover{color:var(--gold-soft); border-left-color:var(--gold);}
+  nav.sidebar a.sourced{color:var(--ink); font-weight:700;}
+  nav.sidebar a.sourced:hover{color:var(--gold-soft);}
+  nav.sidebar .quicklinks{margin-top:28px; padding-top:18px; border-top:1px solid var(--line);}
+  nav.sidebar .quicklinks a{
+    background:rgba(201,168,76,.08); border-radius:4px; margin-bottom:6px;
+    padding:9px 10px 9px 12px; border-left:2px solid var(--gold); font-size:.81rem; color:var(--gold-soft);
+  }
+
+  main{flex:1; min-width:0;}
+
+  .topbar{
+    background:var(--void-card); color:var(--ink-dim);
+    padding:14px 44px; display:flex; gap:26px; flex-wrap:wrap;
+    align-items:center; font-size:.82rem;
+    border-bottom:1px solid var(--gold-dim);
+  }
+  .topbar strong{color:var(--gold); font-weight:600;}
+  .topbar .divider{width:1px; height:14px; background:var(--line);}
+
+  .hero{
+    padding:64px 44px 46px;
+    background:
+      radial-gradient(ellipse at 88% -10%, rgba(201,168,76,.10), transparent 55%),
+      var(--void);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .eyebrow{
+    font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); font-weight:600; margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+    font-family:'Cinzel',serif;
+  }
+  .hero h1{font-size:2.7rem; max-width:760px; font-weight:600; color:#fff;}
+  .hero .lede{max-width:660px; font-size:1.06rem; color:var(--ink-dim); margin-top:16px;}
+  .hero .promise{
+    margin-top:26px; padding:20px 24px; background:var(--void-card);
+    border-left:2px solid var(--gold); border-radius:0 6px 6px 0;
+    max-width:660px; font-family:'Cormorant Garamond',serif; font-size:1.25rem;
+    font-weight:600; font-style:italic; color:var(--gold-soft);
+  }
+
+  section{padding:52px 44px; max-width:var(--maxw); margin:0 auto; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-tag{
+    font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--gold-dim); font-weight:600; margin-bottom:8px; font-family:'Cinzel',serif;
+  }
+  section h2{font-size:1.75rem; margin-bottom:.3em; color:#fff;}
+  section h3{font-size:1.18rem; margin-top:28px; color:var(--gold-soft); font-weight:600;}
+  section p{color:var(--ink-dim); max-width:70ch;}
+  .subnote{color:var(--ink-faint); font-size:.88rem;}
+
+  .seal-divider{
+    display:flex; align-items:center; gap:14px; margin:0 44px;
+    max-width:var(--maxw); margin-left:auto; margin-right:auto;
+  }
+  .seal-divider .line{flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent);}
+  .seal-divider .line.right{background:linear-gradient(90deg,transparent,var(--line));}
+  .seal-divider svg{width:22px; height:22px;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px;}
+  .card{
+    background:var(--void-card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 20px;
+  }
+  .card h4{font-size:1.02rem; margin-bottom:6px; color:var(--ink);}
+  .card p{margin:0; font-size:.9rem; color:var(--ink-dim);}
+  .pill{
+    display:inline-block; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    padding:3px 10px; border-radius:2px; background:rgba(201,168,76,.1); color:var(--gold);
+    margin-bottom:8px; border:1px solid var(--gold-dim); font-family:'Cinzel',serif;
+  }
+
+  table{width:100%; border-collapse:collapse; margin-top:18px; font-size:.9rem; background:var(--void-card); border-radius:var(--radius); overflow:hidden;}
+  thead th{
+    background:#000; color:var(--gold); text-align:left; padding:11px 14px;
+    font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; font-weight:600; font-family:'Cinzel',serif;
+    border-bottom:1px solid var(--gold-dim);
+  }
+  tbody td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-dim);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.015);}
+  td.label{font-weight:600; color:var(--ink); white-space:nowrap;}
+
+  .phase{display:grid; grid-template-columns:44px 1fr; gap:18px; margin-top:22px;}
+  .phase .num{
+    width:44px; height:44px; border-radius:50%; background:#000; border:1px solid var(--gold-dim);
+    color:var(--gold); display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel',serif; font-weight:600; font-size:.98rem;
+  }
+  .phase .num.active{background:var(--gold); color:#060606; border-color:var(--gold);}
+  .phase-body{padding-bottom:8px; border-left:1px solid var(--line); padding-left:18px; margin-left:22px; margin-top:-40px; padding-top:44px;}
+  .phase-body h4{margin-bottom:4px; font-size:1.05rem; color:var(--ink);}
+  .phase-body .result{
+    margin-top:8px; font-size:.85rem; background:rgba(201,168,76,.08); color:var(--gold-soft);
+    padding:8px 12px; border-radius:4px; display:inline-block; border:1px solid var(--gold-dim);
+  }
+
+  details.acc{
+    background:var(--void-card); border:1px solid var(--line); border-radius:var(--radius);
+    margin-top:10px; overflow:hidden;
+  }
+  details.acc summary{
+    cursor:pointer; list-style:none; padding:14px 18px; font-weight:600; color:var(--ink);
+    display:flex; justify-content:space-between; align-items:center; font-size:.95rem;
+  }
+  details.acc summary::-webkit-details-marker{display:none;}
+  details.acc summary::after{content:'+'; font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--gold); flex:0 0 auto;}
+  details.acc[open] summary::after{content:'–';}
+  details.acc[open] summary{border-bottom:1px solid var(--line);}
+  details.acc .acc-body{padding:14px 18px 18px; font-size:.9rem; color:var(--ink-dim);}
+  details.acc .acc-body p{margin:.5em 0;}
+  details.acc .acc-body .say{
+    background:rgba(201,168,76,.06); border-left:2px solid var(--gold); padding:10px 14px;
+    border-radius:0 4px 4px 0; margin:8px 0; font-style:italic; color:var(--ink);
+  }
+
+  .paybox{background:#000; border:1px solid var(--gold-dim); border-radius:8px; padding:28px 30px; margin-top:22px;}
+  .paybox h3{color:var(--gold); margin-top:0; font-family:'Cinzel',serif; font-size:1.1rem; letter-spacing:.03em;}
+  .pay-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px;}
+  .pay-card{background:var(--void-card); border:1px solid var(--line); border-radius:6px; padding:16px;}
+  .pay-card .plan{font-weight:600; font-size:.9rem; color:var(--ink); margin-bottom:2px;}
+  .pay-card .amount{font-family:'Cormorant Garamond',serif; font-weight:700; color:var(--gold); font-size:1.15rem; margin-bottom:10px;}
+  .pay-card a.link{
+    display:block; word-break:break-all; font-size:.72rem; color:var(--ink-dim);
+    background:#000; padding:8px 10px; border-radius:4px; text-decoration:none; border:1px solid var(--line);
+  }
+  .pay-card a.link:hover{color:var(--gold-soft); border-color:var(--gold-dim);}
+
+  .dodont{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;}
+  .dodont .box{border-radius:var(--radius); padding:16px 18px; border:1px solid var(--line);}
+  .dodont .do{background:rgba(201,168,76,.05);}
+  .dodont .dont{background:rgba(150,40,30,.08); border-color:#4A2A24;}
+  .dodont h4{margin-bottom:8px; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; font-family:'Cinzel',serif;}
+  .dodont .do h4{color:var(--gold-soft);}
+  .dodont .dont h4{color:#D08370;}
+  .dodont ul{margin:0; padding-left:18px; font-size:.87rem; color:var(--ink-dim);}
+  .dodont li{margin-bottom:5px;}
+
+  .callout{
+    background:rgba(201,168,76,.07); border:1px solid var(--gold-dim); border-radius:var(--radius);
+    padding:16px 20px; margin-top:18px; font-size:.9rem; color:var(--ink-dim);
+  }
+  .callout strong{color:var(--gold);}
+
+  footer{
+    padding:34px 44px 60px; max-width:var(--maxw); margin:0 auto;
+    color:var(--ink-faint); font-size:.8rem; display:flex; align-items:center; gap:10px;
+  }
+  footer svg{width:18px; height:18px; opacity:.6;}
+
+  .checklist{list-style:none; padding:0; margin-top:16px;}
+  .checklist li{
+    display:flex; gap:10px; align-items:flex-start; padding:7px 0; font-size:.9rem; color:var(--ink-dim);
+    border-bottom:1px dashed var(--line);
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .box{flex:0 0 15px; width:15px; height:15px; border:1px solid var(--gold-dim); border-radius:2px; margin-top:2px;}
+
+  @media (max-width:900px){
+    .shell{flex-direction:column;}
+    nav.sidebar{position:relative; width:100%; height:auto; flex:none;}
+    .grid-2, .grid-3, .pay-grid, .dodont{grid-template-columns:1fr;}
+    .hero, section, .topbar, footer{padding-left:22px; padding-right:22px;}
+    .seal-divider{margin-left:22px; margin-right:22px;}
+    .hero h1{font-size:2.1rem;}
+  }
+
+  .calc-row{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line);}
+  .calc-row label{color:var(--ink); font-size:.92rem;}
+  .calc-row input{width:130px; background:var(--void-card); border:1px solid var(--gold-dim); color:var(--gold-soft); font-family:'DM Sans',sans-serif; font-size:1rem; padding:8px 10px; border-radius:4px; text-align:right;}
+  .calc-row input:focus{outline:none; border-color:var(--gold);}
+  @media (max-width:700px){
+    table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    td.label{white-space:normal;}
+    .calc-row input{width:100px;}
+  }
+  .pend{display:inline-block; font-size:.62rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:2px 8px; border-radius:2px; color:#D9B26A; border:1px dashed var(--gold-dim); margin-left:8px; vertical-align:middle; font-family:'Cinzel',serif;}
+  .calc-sep{margin:22px 0 4px; font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-dim);}
+  details.acc .acc-body ul{margin:.5em 0; padding-left:18px;}
+  details.acc .acc-body li{margin-bottom:6px;}
+  .pitch-frame{margin-top:18px; border:1px solid var(--gold-dim); border-radius:var(--radius); overflow:hidden; background:#000;}
+  .pitch-frame iframe{display:block; width:100%; height:760px; border:0;}
+  button.pitch-open{background:var(--gold); color:#060606; border:none; font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; padding:12px 20px; border-radius:4px; cursor:pointer;}
+  button.pitch-open:hover{background:var(--gold-soft);}
+  @media (max-width:700px){ .pitch-frame iframe{height:600px;} }
+  .pay-card span.link{display:block; font-size:.72rem; color:var(--ink-faint); background:#000; padding:8px 10px; border-radius:4px; border:1px dashed var(--line);}
+
+  /* Texto justificado sin distorsión: sin guiones, sin estirar líneas cortas */
+  p, li, .say, .callout, .card p, .phase-body p, .acc-body p, tbody td, .hero .lede, .subnote{
+    text-align:justify; text-justify:inter-word; hyphens:none; -webkit-hyphens:none;
+    text-align-last:left;
+  }
+  td.label, .amount, .plan, .pill, .section-tag, h1, h2, h3, h4, .checklist li, .topbar, .brand-client, .brand-tagline, nav.sidebar a, .pay-card .subnote, .hero .promise{
+    text-align:left;
+  }
+
+  /* ===== Diseño web Closer Search ===== */
+  body{padding-top:76px;}
+  header.site{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(6,6,6,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .site-inner{max-width:1180px; margin:0 auto; padding:0 28px; height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .logo{display:flex; align-items:center; gap:12px; text-decoration:none;}
+  .logo svg{width:38px; height:38px; flex:0 0 auto;}
+  .logo-text{display:flex; flex-direction:column; line-height:1.15;}
+  .logo .brand-name{font-family:'Cinzel',serif; font-weight:600; font-size:1.02rem; color:#fff; letter-spacing:.08em;}
+  .logo .brand-name .search{color:var(--gold);}
+  .logo-sub{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.86rem; color:var(--ink-faint);}
+  .site-nav{display:flex; align-items:center; gap:6px;}
+  .site-nav > a, .dd-btn{color:var(--ink-dim); text-decoration:none; font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:500; padding:10px 14px; background:none; border:none; cursor:pointer; border-radius:4px;}
+  .site-nav > a:hover, .dd-btn:hover, .dd:focus-within .dd-btn{color:var(--gold-soft);}
+  .caret{font-size:.7rem; opacity:.7;}
+  .dd{position:relative;}
+  .dd-menu{position:absolute; top:100%; left:0; min-width:270px; background:var(--void-soft); border:1px solid var(--line); border-top:2px solid var(--gold); border-radius:0 0 6px 6px; padding:8px 0; display:none; box-shadow:0 18px 40px rgba(0,0,0,.5);}
+  .dd:hover .dd-menu, .dd:focus-within .dd-menu{display:block;}
+  .dd-menu a{display:block; padding:9px 18px; color:var(--ink-dim); text-decoration:none; font-size:.88rem;}
+  .dd-menu a:hover{color:var(--gold-soft); background:var(--gold-glow, rgba(201,168,76,.08));}
+  .site-nav > a.nav-cta{background:var(--gold); color:#060606; font-weight:600; margin-left:8px; padding:11px 20px;}
+  .site-nav > a.nav-cta:hover{background:var(--gold-soft); color:#060606;}
+  .menu-toggle{display:none; background:none; border:1px solid var(--line); border-radius:4px; width:44px; height:44px; cursor:pointer; flex-direction:column; justify-content:center; align-items:center; gap:5px;}
+  .menu-toggle span{display:block; width:20px; height:2px; background:var(--gold);}
+  main{max-width:none;}
+  section{scroll-margin-top:90px;}
+  .web-hero{padding:96px max(28px, calc((100% - 1124px) / 2)) 70px; max-width:none; margin:0; border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse at 85% 0%, rgba(201,168,76,.13), transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(201,168,76,.05), transparent 50%);}
+  .web-hero h1{font-size:3.6rem; line-height:1.08; max-width:900px; letter-spacing:-.01em;}
+  .web-hero h1 em{font-style:italic; color:var(--gold);}
+  .web-hero .lede{max-width:720px; font-size:1.12rem;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-top:30px;}
+  .btn-primary, .btn-secondary{display:inline-block; text-decoration:none; font-family:'DM Sans',sans-serif; font-weight:600; font-size:.95rem; padding:15px 26px; border-radius:4px; transition:.15s;}
+  .btn-primary{background:var(--gold); color:#060606;}
+  .btn-primary:hover{background:var(--gold-soft);}
+  .btn-secondary{border:1px solid var(--gold-dim); color:var(--gold-soft);}
+  .btn-secondary:hover{border-color:var(--gold); color:var(--gold);}
+  .hero-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin-top:46px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden; max-width:900px;}
+  .hero-stats > div{background:var(--void-soft); padding:20px 18px;}
+  .hero-stats .n{display:block; font-family:'Cormorant Garamond',serif; font-weight:700; font-size:2rem; color:var(--gold); line-height:1;}
+  .hero-stats .l{display:block; font-size:.78rem; color:var(--ink-dim); margin-top:8px; line-height:1.35;}
+  .hero-meta{margin-top:26px; font-size:.8rem; color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:8px;}
+  .hero-meta strong{color:var(--gold); font-weight:600;}
+  .web-hero .promise{max-width:900px;}
+  .site-footer{max-width:none; margin-top:40px; padding:56px 28px 30px; background:var(--void-soft); border-top:1px solid var(--line); display:block; text-align:left;}
+  .ft-grid{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:34px;}
+  .ft-grid h5{font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 12px;}
+  .ft-grid a, .ft-grid span{display:block; color:var(--ink-dim); text-decoration:none; font-size:.88rem; margin-bottom:8px;}
+  .ft-grid a:hover{color:var(--gold-soft);}
+  .ft-brand p{font-size:.88rem; color:var(--ink-faint); margin-top:14px; max-width:300px; text-align:left;}
+  .ft-brand .logo span{display:inline; margin:0;}
+  .ft-brand .logo .logo-text{display:flex;}
+  .ft-bottom{max-width:1180px; margin:34px auto 0; padding-top:20px; border-top:1px solid var(--line); font-size:.78rem; color:var(--ink-faint);}
+  .site-footer svg{width:38px; height:38px; opacity:1;}
+  @media (max-width:980px){
+    .menu-toggle{display:flex;}
+    header.site{backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--void);}
+    .site-nav{display:none; position:fixed; top:76px; left:0; right:0; height:calc(100vh - 76px); background:var(--void); flex-direction:column; align-items:stretch; gap:0; padding:12px 22px 40px; overflow-y:auto; border-top:1px solid var(--line);}
+    body.menu-open .site-nav{display:flex;}
+    .site-nav > a, .dd-btn{padding:14px 4px; font-size:1rem; text-align:left; border-bottom:1px solid var(--line); border-radius:0;}
+    .dd-btn{width:100%;}
+    .dd-menu{display:block; position:static; border:none; box-shadow:none; background:none; padding:0 0 8px 12px; min-width:0;}
+    .dd-menu a{padding:10px 4px;}
+    .site-nav > a.nav-cta{margin:18px 0 0; text-align:center; border-bottom:none;}
+    .web-hero{padding:56px 22px 46px;}
+    .site-inner{padding:0 18px;}
+    .web-hero h1{font-size:2.3rem;}
+    .hero-stats{grid-template-columns:1fr 1fr;}
+    .ft-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    .web-hero h1{font-size:2rem;}
+    .logo-sub{display:none;}
+    .ft-grid{grid-template-columns:1fr;}
+    .btn-primary,.btn-secondary{width:100%; text-align:center;}
+  }
+
+  .hero-meta .dot{color:var(--gold-dim);}
+</style>
+
+</head>
+<body>
+<header class="site" id="siteHeader">
+  <div class="site-inner">
+    <a class="logo" href="#top"><svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#C9A84C" stroke-width="3" fill="#060606"/><polygon points="50,16 79,32 79,68 50,84 21,68 21,32" stroke="#8E763A" stroke-width="1.2" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#C9A84C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-text"><span class="brand-name">CLOSER<span class="search"> SEARCH</span></span><span class="logo-sub">Selección de talento de cierre</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Abrir el menú" onclick="document.body.classList.toggle('menu-open')"><span></span><span></span><span></span></button>
+    <nav class="site-nav" onclick="if(event.target.tagName==='A') document.body.classList.remove('menu-open')"><a href="#top">Inicio</a><div class="dd"><button class="dd-btn" type="button">El negocio <span class="caret">▾</span></button><div class="dd-menu"><a href="#resumen">Resumen ejecutivo</a><a href="#empresa">Qué es BuzzBlend</a><a href="#oferta">Oferta y precios</a><a href="#avatar">Cliente ideal y descartes</a><a href="#senales">Dolores y señales</a><a href="#prueba">Casos y cifras citables</a></div></div><div class="dd"><button class="dd-btn" type="button">La llamada <span class="caret">▾</span></button><div class="dd-menu"><a href="#embudo">Embudo y papel del setter</a><a href="#calculadora">Calculadora del embudo</a><a href="#conversacion">Modelo de conversación</a><a href="#recepcion">Cómo pasar la recepción</a><a href="#objeciones">Manejo de objeciones</a><a href="#faq">Preguntas frecuentes</a><a href="#limites">Qué no decir nunca</a></div></div><div class="dd"><button class="dd-btn" type="button">Operativa <span class="caret">▾</span></button><div class="dd-menu"><a href="#cita">Criterios de cita válida</a><a href="#agenda">Agendar y confirmar</a><a href="#seguimiento">Secuencia de intentos</a><a href="#turnos">Turnos y reparto</a><a href="#crm">CRM y estados</a><a href="#kpis">Métricas</a><a href="#procedimiento">Procedimiento diario</a><a href="#datos">Datos y legalidad</a><a href="#pendiente">Datos pendientes</a></div></div><a class="nav-cta" href="guia.html" target="_blank" rel="noopener">Guía de llamada</a></nav>
+  </div>
+</header>
+
+<main id="top">
+    <div class="hero web-hero">
+      <div class="eyebrow"><svg viewBox="0 0 100 100" fill="none" width="16" height="16"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#C9A84C" stroke-width="6" fill="none"/></svg>Informe operativo · BuzzBlend · Setters B2B</div>
+      <h1>Pymes que se han quedado pequeñas para su forma de trabajar. <em>Tú consigues que se sienten a verlo.</em></h1>
+      <p class="lede">BuzzBlend es una consultora de transformación digital e inteligencia artificial para pymes. Antes de tocar ninguna herramienta, revisa cómo se trabaja de verdad en la empresa. Guía operativa para los dos setters que llaman en frío a empresas B2B de toda España con un único objetivo, agendar reuniones de diagnóstico con quien decide.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="guia.html" target="_blank" rel="noopener">Abrir la guía de llamada</a>
+        <a class="btn-secondary" href="#conversacion">Ver el modelo de conversación</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="n">2</span><span class="l">setters, turno de mañana y turno de tarde</span></div>
+        <div><span class="n">5 h</span><span class="l">por turno, de 9 a 14 h y de 15 a 20 h</span></div>
+        <div><span class="n">8/10</span><span class="l">reuniones agendadas que hoy se celebran</span></div>
+        <div><span class="n">7</span><span class="l">proyectos nuevos al mes que BuzzBlend puede entregar</span></div>
+      </div>
+      <div class="promise">«No buscamos sustituir lo que ya funciona. Lo que revisamos es cómo se trabaja alrededor de esas herramientas y si los procesos están bien conectados.»</div>
+      <div class="hero-meta"><span><strong>Cliente</strong> BuzzBlend</span><span class="dot">·</span><span>Sprint Digital 30D e implantación</span><span class="dot">·</span><span>Prospección en frío B2B, España</span></div>
+    </div>
+
+    <section id="resumen">
+      <div class="section-tag">00 · Resumen</div>
+      <h2>Resumen ejecutivo</h2>
+      <p>Cinco ideas que hay que tener claras antes de la primera llamada.</p>
+      <div class="phase"><div class="num active">1</div><div class="phase-body">
+        <h4>El setter no vende, agenda</h4>
+        <p>El único objetivo de cada llamada es una reunión de diagnóstico, sin coste, de unos 40 minutos, con quien decide en la empresa. El precio, la propuesta y el cierre los lleva el consultor de BuzzBlend en esa reunión y en las siguientes.</p>
+      </div></div>
+      <div class="phase"><div class="num active">2</div><div class="phase-body">
+        <h4>Una cita solo vale si está quien decide</h4>
+        <p>En BuzzBlend decide el gerente o, en empresas grandes con presupuesto por departamentos, el director de operaciones. Hoy esa persona no suele estar en la primera reunión, y eso alarga la venta. Nuestro trabajo es llegar a esa persona y que esté sentada en la reunión.</p>
+      </div></div>
+      <div class="phase"><div class="num active">3</div><div class="phase-body">
+        <h4>Cliente muy concreto</h4>
+        <p>Empresas de unos 25 empleados y más de 1,5 millones de euros de facturación, de industria ligera, mantenimiento industrial, logística y venta mayorista, con alguna señal de que sus procesos se han quedado cortos. Mejor pocas llamadas bien elegidas que muchas a ciegas.</p>
+      </div></div>
+      <div class="phase"><div class="num active">4</div><div class="phase-body">
+        <h4>La venta se gana en el seguimiento</h4>
+        <p>Lo que más le cuesta hoy al equipo de BuzzBlend es hacer los seguimientos y pasar la recepción. Por eso cada empresa tiene una secuencia de intentos en franjas distintas, y nadie se abandona sin haberla completado.</p>
+      </div></div>
+      <div class="phase"><div class="num active">5</div><div class="phase-body">
+        <h4>Todo queda en el CRM de BuzzBlend</h4>
+        <p>Las empresas y los leads están en el CRM propio de BuzzBlend, al que acceden los setters. Cada intento, cada conversación y cada cita se registran ahí el mismo día. La guía de llamada sirve para hablar y para llevar tu propio registro del turno.</p>
+      </div></div>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="empresa">
+      <div class="section-tag">01 · La empresa</div>
+      <h2>Qué es BuzzBlend</h2>
+      <p>Consultora de transformación digital y automatización con inteligencia artificial para pymes en crecimiento. Su punto de partida no es una herramienta, es un diagnóstico de cómo trabaja la empresa, qué tareas dependen de una sola persona, qué se hace a mano y qué procesos no están conectados.</p>
+      <table>
+        <thead><tr><th>Variable</th><th>Detalle</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Equipo</td><td>Dos socios y tres técnicos. Nelo García es quien tiene la última palabra en ventas y equipo comercial</td></tr>
+          <tr><td class="label">Capacidad</td><td>Siete proyectos nuevos al mes sin que se resienta la calidad</td></tr>
+          <tr><td class="label">Reuniones de diagnóstico</td><td>Entre 12 y 15 al mes, las hacen Nelo y dos closers</td></tr>
+          <tr><td class="label">Forma de trabajar</td><td>Primero una auditoría de pago, el Sprint Digital 30D. Después, la implantación por fases a proyecto cerrado y un mantenimiento mensual</td></tr>
+          <tr><td class="label">Qué defiende</td><td>Un ecosistema tecnológico más simple, que el dato sea siempre del cliente y que la empresa no dependa de grandes compañías ni de sus cambios de tarifa</td></tr>
+          <tr><td class="label">Objetivo 2027</td><td>Más clientes nuevos cada mes, con un proceso de venta y un equipo alineados y resultados medibles y repetibles</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>Cómo explicarlo en una frase.</strong> «Ayudamos a empresas como la tuya a ver qué tareas dependen de una sola persona o se hacen a mano, y a ordenarlas antes de gastar en más programas.»</div>
+    </section>
+
+    <section id="oferta">
+      <div class="section-tag">02 · Oferta</div>
+      <h2>Oferta y precios</h2>
+      <p>El setter no da precios en la llamada. Los tiene aquí para entender qué está agendando y por qué cada cita vale tanto.</p>
+      <h3>Reunión de diagnóstico</h3>
+      <table>
+        <thead><tr><th>Qué es</th><th>Duración</th><th>Precio</th></tr></thead>
+        <tbody>
+          <tr><td>Primera reunión con el consultor. Unas 30 preguntas entre el formulario y la conversación para ver dónde se le va el tiempo a la empresa y si tiene sentido trabajar juntos. En esta reunión no se habla de precio</td><td>Entre 40 minutos y hora y media</td><td>Sin coste</td></tr>
+        </tbody>
+      </table>
+      <h3>Sprint Digital 30D, la auditoría</h3>
+      <table>
+        <thead><tr><th>Tamaño de la empresa</th><th>Precio sin IVA</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Autónomos y empresas de menos de 10 empleados</td><td>3.000 €</td></tr>
+          <tr><td class="label">Empresas de 11 a 50 empleados</td><td>5.000 €</td></tr>
+          <tr><td class="label">Empresas de más de 50 empleados</td><td>7.000 €</td></tr>
+        </tbody>
+      </table>
+      <p>Se paga la mitad al empezar y la mitad al entregar. El entregable es un documento de auditoría de entre 40 y 70 páginas con todos los pasos, la hoja de ruta, las herramientas y los pros y contras de cada opción. Según BuzzBlend, los clientes sienten que se ajusta mucho a la realidad de su empresa.</p>
+      <h3>Después de la auditoría</h3>
+      <div class="grid-2">
+        <div class="card"><div class="pill">Implantación</div><h4>Unos 15.000 € y unos 3 meses</h4><p>A proyecto cerrado. Desde que la auditoría es de pago, todos los clientes del sprint han seguido con la implantación.</p></div>
+        <div class="card"><div class="pill">Mantenimiento</div><h4>Unos 400 € al mes de media</h4><p>Sin precio fijo, se ajusta al alcance de cada proyecto.</p></div>
+      </div>
+      <div class="callout"><strong>Por qué importa cada cita.</strong> De cada 10 reuniones agendadas se celebran 8, y de las celebradas compran el sprint entre el 20 y el 25 %. Cada sprint vendido suele acabar en una implantación. Una buena cita con quien decide puede acabar siendo un proyecto de más de 20.000 €.</div>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="avatar">
+      <div class="section-tag">03 · Cliente ideal</div>
+      <h2>Cliente ideal y criterios de descarte</h2>
+      <p>Filtro que hay que pasar antes de invertir una llamada en una empresa.</p>
+      <table>
+        <thead><tr><th>Variable</th><th>Detalle</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Tamaño</td><td>Alrededor de 25 empleados y más de 1,5 millones de euros de facturación al año</td></tr>
+          <tr><td class="label">Sectores prioritarios</td><td>Industria ligera, mantenimiento industrial, logística y venta mayorista. Son los que mejor retorno dan a BuzzBlend</td></tr>
+          <tr><td class="label">Quién decide</td><td>El gerente. En empresas grandes con presupuesto por departamentos, el director de operaciones</td></tr>
+          <tr><td class="label">Zona</td><td>Toda España</td></tr>
+          <tr><td class="label">Situación</td><td>Crece o quiere crecer, pero trabaja con procesos manuales, herramientas que no se hablan entre sí o tareas que dependen de una sola persona</td></tr>
+        </tbody>
+      </table>
+      <h3>Prioridad al elegir a quién llamar</h3>
+      <table>
+        <thead><tr><th>Prioridad</th><th>Perfil</th></tr></thead>
+        <tbody>
+          <tr><td class="label">A</td><td>Sector prioritario, entre 15 y 60 empleados, alguna señal visible</td></tr>
+          <tr><td class="label">B</td><td>Sector prioritario sin señal visible, o señal visible en otro sector B2B de tamaño parecido</td></tr>
+          <tr><td class="label">C</td><td>Empresas de menos de 10 empleados u otros sectores. Solo cuando la A y la B estén trabajadas <span class="pend">Pendiente de validar por BuzzBlend</span></td></tr>
+        </tbody>
+      </table>
+      <div class="dodont">
+        <div class="box do">
+          <h4>Sí agendar</h4>
+          <ul>
+            <li>Empresa B2B de tamaño y sector del perfil</li>
+            <li>Reconoce algún dolor, como tareas a mano, dependencia de una persona o programas que no se conectan</li>
+            <li>Quien decide va a estar en la reunión, o lo deja confirmado</li>
+            <li>Está abierta a que primero se haga un diagnóstico</li>
+          </ul>
+        </div>
+        <div class="box dont">
+          <h4>No agendar</h4>
+          <ul>
+            <li>Ya viene con la «solución» decidida y quiere saltarse la auditoría. BuzzBlend no trabaja así, porque esos proyectos siempre acaban con sobrecostes</li>
+            <li>No reconoce ningún dolor y solo acepta por cortesía</li>
+            <li>Nadie con capacidad de decisión puede asistir</li>
+            <li>Ha pedido no ser contactada o está en la Lista Robinson</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="senales">
+      <div class="section-tag">04 · Psicografía</div>
+      <h2>Dolores y señales</h2>
+      <p>BuzzBlend busca empresas que dan señales de necesitar ayuda en sus procesos. Estas señales sirven para elegir a quién llamar y para abrir la conversación.</p>
+      <div class="grid-3">
+        <div class="card"><div class="pill">Señal</div><h4>Rotación del personal administrativo</h4><p>Ofertas de empleo repetidas para administración, facturación o almacén. Cuando alguien se va, se lleva el proceso en la cabeza.</p></div>
+        <div class="card"><div class="pill">Señal</div><h4>Facturación estancada desde hace años</h4><p>La empresa trabaja mucho pero no crece. Suele haber horas perdidas en tareas que no aportan.</p></div>
+        <div class="card"><div class="pill">Señal</div><h4>Cambio de directiva</h4><p>Nuevo gerente, nuevo director de operaciones o relevo generacional. Es el momento en que se revisa cómo se trabaja.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="pill">Dolor</div><p>Tareas que dependen de una sola persona. Si esa persona falta, el pedido, la factura o la planificación se paran.</p></div>
+        <div class="card"><div class="pill">Dolor</div><p>Trabajo a mano fuera del programa de gestión, en hojas de cálculo, correos y papeles que hay que volver a teclear.</p></div>
+        <div class="card"><div class="pill">Dolor</div><p>Herramientas que no se hablan entre sí y datos repartidos en varios sitios, sin una visión clara de la operación.</p></div>
+        <div class="card"><div class="pill">Dolor</div><p>Dependencia de un proveedor o de un programa caro que cambia sus tarifas, y datos que en la práctica no son de la empresa.</p></div>
+      </div>
+      <div class="callout"><strong>Idea clave para la conversación.</strong> No preguntamos si quieren digitalizarse. Preguntamos qué tareas se siguen haciendo a mano o dependen de una sola persona. Esa pregunta abre la conversación mucho más que hablar de inteligencia artificial.</div>
+    </section>
+
+    <section id="prueba">
+      <div class="section-tag">05 · Prueba social</div>
+      <h2>Casos y cifras citables</h2>
+      <p>BuzzBlend autoriza a contar estos casos con los datos que muestra en su web.</p>
+      <div class="grid-3">
+        <div class="card"><div class="pill">RevSuite</div><h4>Más de 400 reuniones en 90 días</h4><p>Con los flujos de prospección que BuzzBlend diseñó para su equipo comercial. Sigue siendo cliente.</p></div>
+        <div class="card"><div class="pill">Grupo SICO</div><h4>90 % menos de bajas tempranas</h4><p>Con un agente de WhatsApp que acompaña a las personas en sus primeros días.</p></div>
+        <div class="card"><div class="pill">Ángeles de la Guarda</div><h4>Operación automatizada</h4><p>Con Notion, Make y Google Workspace conectados entre sí.</p></div>
+      </div>
+      <h3>Sobre la metodología y la Unión Europea</h3>
+      <p>La metodología de BuzzBlend se basa en los criterios que marca la Unión Europea sobre en qué procesos poner el foco al transformar digitalmente una empresa. En la llamada se dice así. No decir nunca que BuzzBlend está «validado» o «certificado» por la UE, porque no es una validación oficial y un gerente puede pedir el documento.</p>
+      <p class="subnote">Ningún cliente ha confirmado todavía si atendería una llamada de referencia o grabaría un testimonio. Mientras tanto, no ofrecer referencias en la llamada. Son resultados de esos clientes, no una promesa para el siguiente.</p>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="embudo">
+      <div class="section-tag">06 · Embudo</div>
+      <h2>Embudo y papel del setter</h2>
+      <p>El setter trabaja la parte de arriba del embudo, de la empresa sin contactar a la reunión agendada con quien decide. A partir de ahí, la lleva el consultor de BuzzBlend.</p>
+      <div class="phase"><div class="num active">1</div><div class="phase-body"><h4>Empresa en el CRM</h4><p>El setter elige empresas de su reparto, mira en dos minutos su web y su LinkedIn y busca una señal y el nombre de quien decide.</p></div></div>
+      <div class="phase"><div class="num active">2</div><div class="phase-body"><h4>Llamada en frío</h4><p>Pasar la recepción, llegar a quien decide, abrir con una pregunta y cualificar en pocos minutos.</p></div></div>
+      <div class="phase"><div class="num active">3</div><div class="phase-body"><h4>Reunión de diagnóstico agendada</h4><p>Día y hora cerrados en la llamada, invitación enviada y quien decide confirmado.</p><span class="result">Aquí termina el trabajo del setter, salvo la confirmación</span></div></div>
+      <div class="phase"><div class="num">4</div><div class="phase-body"><h4>Confirmación y asistencia</h4><p>Recordatorio el día antes, con permiso del contacto. Hoy se celebran 8 de cada 10 reuniones, y el objetivo es subir esa cifra.</p></div></div>
+      <div class="phase"><div class="num">5</div><div class="phase-body"><h4>Diagnóstico y propuesta</h4><p>El consultor de BuzzBlend hace la reunión. Hacen falta entre 3 y 6 reuniones y, como mucho, dos semanas hasta la firma.</p></div></div>
+      <div class="phase"><div class="num">6</div><div class="phase-body"><h4>Sprint e implantación</h4><p>El cliente firma el Sprint Digital 30D y, después, la implantación.</p></div></div>
+      <div class="callout"><strong>Quien no compra no se pierde.</strong> Las empresas que no compran pasan a una bolsa de enfriamiento de 3 a 4 meses y vuelven después a la base de datos. Por eso cada llamada se registra bien, aunque acabe en un no.</div>
+    </section>
+
+    <section id="calculadora">
+      <div class="section-tag">07 · Herramienta</div>
+      <h2>Calculadora del embudo</h2>
+      <p>Para que el setter vea qué significan sus citas. Los porcentajes de partida son los que da BuzzBlend hoy. Es una herramienta interna, no se usa con el cliente.</p>
+      <div class="paybox">
+        <h3>¿Qué sale de mis citas este mes?</h3>
+        <div class="calc-row"><label for="c-citas">Citas válidas agendadas al mes (los dos setters)</label><input id="c-citas" type="number" min="0" step="1" value="30"></div>
+        <div class="calc-row"><label for="c-asis">Reuniones que se celebran (%)</label><input id="c-asis" type="number" min="0" max="100" step="1" value="80"></div>
+        <div class="calc-row"><label for="c-conv">Reuniones que compran el sprint (%)</label><input id="c-conv" type="number" min="0" max="100" step="1" value="20"></div>
+        <div class="calc-row"><label for="c-precio">Precio medio del sprint (€)</label><input id="c-precio" type="number" min="0" step="500" value="5000"></div>
+        <div class="calc-row"><label for="c-impl">Implantación media (€)</label><input id="c-impl" type="number" min="0" step="500" value="15000"></div>
+        <div class="pay-grid" style="margin-top:22px;">
+          <div class="pay-card"><div class="plan">Reuniones celebradas</div><div class="amount" id="r-cel">—</div></div>
+          <div class="pay-card"><div class="plan">Sprints vendidos</div><div class="amount" id="r-spr">—</div></div>
+          <div class="pay-card"><div class="plan">Facturación en sprints</div><div class="amount" id="r-fac">—</div></div>
+        </div>
+        <div class="pay-grid" style="margin-top:14px;">
+          <div class="pay-card"><div class="plan">Implantaciones posibles</div><div class="amount" id="r-imp">—</div></div>
+          <div class="pay-card"><div class="plan">Capacidad usada (7 al mes)</div><div class="amount" id="r-cap">—</div></div>
+          <div class="pay-card"><div class="plan">Citas para llenar los 7</div><div class="amount" id="r-need">—</div></div>
+        </div>
+        <p class="subnote" id="r-note" style="margin-top:14px;"></p>
+      </div>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="conversacion">
+      <div class="section-tag">08 · Conversación</div>
+      <h2>Modelo de conversación</h2>
+      <p>Estructura de la llamada con quien decide. Se presenta siempre como BuzzBlend <span class="pend">Pendiente de confirmar</span>. La guía interactiva lleva este mismo recorrido paso a paso, con las respuestas a cada objeción.</p>
+      <details class="acc" open>
+        <summary>1 · Apertura con permiso</summary>
+        <div class="acc-body">
+          <p class="say">«Hola, [nombre], soy [tu nombre], de BuzzBlend. Te llamo en frío, así que te robo 30 segundos y me dices si tiene sentido seguir, ¿vale?»</p>
+          <p>Decir que es una llamada en frío baja la guardia. Después, callar y esperar la respuesta.</p>
+          <p>Si salta el buzón de voz, no dejar el discurso. Solo nombre, BuzzBlend y que se volverá a llamar.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>2 · Motivo de la llamada en una pregunta</summary>
+        <div class="acc-body">
+          <p class="say">«Trabajamos con empresas de [sector] de vuestro tamaño. Antes de tocar ninguna herramienta, hacemos un diagnóstico de qué tareas dependen de una sola persona, se hacen a mano o viven fuera del programa de gestión. ¿Os pasa algo de eso en [empresa]?»</p>
+          <p>Si hay una señal localizada antes de llamar, usarla. Por ejemplo, «he visto que estáis buscando otra vez a alguien para administración».</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>3 · Cualificar en tres preguntas</summary>
+        <div class="acc-body">
+          <p class="say">«¿Cuántas personas sois más o menos?»<br>«¿Dónde se os va más tiempo, en pedidos, facturación, almacén, planificación o administración?»<br>«Si esto lo vierais en una reunión, ¿lo verías tú o lo lleva el director de operaciones?»</p>
+          <p>Con eso se sabe si encaja por tamaño, si hay dolor y quién tiene que estar en la reunión.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>4 · Proponer la reunión de diagnóstico</summary>
+        <div class="acc-body">
+          <p class="say">«Te propongo una cosa. Una reunión de diagnóstico de unos 40 minutos con un consultor de BuzzBlend, sin coste, en la que vemos dónde se os va el tiempo y si tiene sentido trabajar juntos. Si no lo tiene, te lo decimos. ¿Te va mejor el [día] por la mañana o por la tarde?»</p>
+          <p>Ofrecer siempre dos opciones concretas, nunca «¿cuándo te va bien?».</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>5 · Cerrar la cita y confirmar</summary>
+        <div class="acc-body">
+          <p class="say">«Perfecto, te lo dejo reservado el [día] a las [hora]. ¿A qué correo te envío la invitación? ¿Te parece bien que el día antes te mande un recordatorio por WhatsApp a este número?»</p>
+          <p class="say">«Para que el consultor llegue preparado, ¿qué es lo primero que te gustaría resolver?»</p>
+          <p>Si decide otra persona, que esté también en la reunión. Ver <a href="#cita">criterios de cita válida</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="recepcion">
+      <div class="section-tag">09 · Recepción</div>
+      <h2>Cómo pasar la recepción</h2>
+      <p>Es una de las dos cosas que más le cuestan hoy al equipo de BuzzBlend. La recepción no es un obstáculo, es quien sabe cuándo está el gerente.</p>
+      <div class="dodont">
+        <div class="box do">
+          <h4>Hacer</h4>
+          <ul>
+            <li>Llevar el nombre del gerente antes de llamar, sacado de la web, LinkedIn o el registro mercantil</li>
+            <li>Pedir por su nombre, con tono tranquilo y seguro</li>
+            <li>Si preguntan el motivo, dar uno breve y concreto, sin explicar el producto</li>
+            <li>Si no está, conseguir el mejor momento, su extensión o su correo y el nombre de quien atiende</li>
+            <li>Llamar a primera hora, de 9 a 9:30, o a última de la tarde, cuando el gerente suele coger el teléfono él mismo</li>
+          </ul>
+        </div>
+        <div class="box dont">
+          <h4>No hacer</h4>
+          <ul>
+            <li>Contar el servicio a quien no decide</li>
+            <li>Mentir sobre el motivo o decir que es personal</li>
+            <li>Insistir si piden no volver a llamar. Se marca como «No contactar»</li>
+            <li>Dejar el discurso en el buzón de voz</li>
+          </ul>
+        </div>
+      </div>
+      <details class="acc">
+        <summary>Pedir por el gerente</summary>
+        <div class="acc-body"><p class="say">«Hola, buenos días. ¿Me pasas con [nombre del gerente], por favor? Soy [tu nombre], de BuzzBlend.»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«¿De parte de quién? ¿Para qué es?»</summary>
+        <div class="acc-body"><p class="say">«Soy [tu nombre], de BuzzBlend. Es sobre cómo organizáis los procesos de administración y operaciones de [empresa]. Es algo breve que tengo que comentar con [nombre].»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«No está» o «está reunido»</summary>
+        <div class="acc-body"><p class="say">«Sin problema. ¿A qué hora le suelo pillar mejor? ¿Tiene extensión directa o un correo donde le pueda escribir? Por cierto, ¿con quién hablo?»</p><p>Agendar el siguiente intento en esa franja y anotar el nombre de quien ha atendido para saludarle por su nombre la próxima vez.</p></div>
+      </details>
+      <details class="acc">
+        <summary>«Mándalo por correo»</summary>
+        <div class="acc-body"><p class="say">«Claro. ¿A qué correo y a nombre de quién? Así cuando le llame ya sabe de qué va.»</p><p>Enviar el correo de presentación de la guía y volver a llamar en 48 horas preguntando por el gerente y mencionando el correo.</p></div>
+      </details>
+      <details class="acc">
+        <summary>«No pasamos llamadas comerciales»</summary>
+        <div class="acc-body"><p class="say">«Lo entiendo. No es para venderle nada por teléfono, es para proponerle una reunión breve de diagnóstico. ¿Me dices cómo se llama y cuándo le pillo mejor? Si prefiere que no le llamemos, lo anoto.»</p></div>
+      </details>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="objeciones">
+      <div class="section-tag">10 · Objeciones</div>
+      <h2>Manejo de objeciones</h2>
+      <p>Las tres primeras son las respuestas que usa hoy BuzzBlend. Las demás son las frases que más oye su equipo antes de colgar.</p>
+      <details class="acc">
+        <summary>«Estoy liado, dímelo rápido»</summary>
+        <div class="acc-body"><p>Te da 20 segundos. Aprovéchalos con una pregunta.</p><p class="say">«Vale, en 20 segundos. Ayudamos a empresas de [sector] a ver qué tareas dependen de una sola persona o se hacen a mano. ¿Os pasa algo así?»</p><p>Si dice que sí. «¿Te parece que lo veamos con calma 40 minutos el [día]?»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«No me interesa»</summary>
+        <div class="acc-body"><p>No ve relevancia o quiere terminar.</p><p class="say">«Lo entiendo. No quiero insistirte si no tiene sentido. ¿Es porque ya tenéis esos procesos bien resueltos o porque ahora no es una prioridad? ¿Cuál de las dos se acerca más a lo vuestro?»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«Ya tenemos un ERP, un programa, está todo automatizado»</summary>
+        <div class="acc-body"><p>Cree que vendemos tecnología.</p><p class="say">«Perfecto. No buscamos sustituir lo que ya funciona. Lo que revisamos es cómo se trabaja alrededor de esas herramientas y si los procesos están bien conectados. ¿Hay alguna tarea que siga haciéndose fuera del sistema?»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«Llevamos trabajando así toda la vida»</summary>
+        <div class="acc-body"><p class="say">«Y os ha funcionado, por eso seguís aquí. La pregunta es si os va a servir igual con más volumen o si mañana falta la persona que lo sabe todo. ¿Qué pasaría si [tarea] se parara una semana?»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«Ya nos lo lleva alguien»</summary>
+        <div class="acc-body"><p class="say">«Genial, entonces ya sabes de lo que hablo. El diagnóstico no sustituye a nadie, es una segunda mirada de cómo trabaja la empresa por dentro. Muchas veces sirve para que vuestro proveedor actual tenga una hoja de ruta más clara. ¿Lo vemos 40 minutos?»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«No tengo tiempo»</summary>
+        <div class="acc-body"><p class="say">«Precisamente por eso te llamo. Las empresas que no tienen tiempo suelen ser las que más horas pierden en tareas que se pueden ordenar. Son 40 minutos y te los adaptamos. ¿Mejor a primera hora o a última?»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«Mándame un correo y lo miro»</summary>
+        <div class="acc-body"><p class="say">«Te lo mando ahora mismo. Para que no sea un correo más, ¿qué es lo que más te interesaría ver, la parte de administración, la de operaciones o la de herramientas? Y te llamo el [día] a esta hora para ver qué te ha parecido, ¿te parece?»</p><p>Con su permiso, enviar el correo de la guía y dejar fecha y hora del siguiente intento en el CRM.</p></div>
+      </details>
+      <details class="acc">
+        <summary>«¿Cuánto cuesta?»</summary>
+        <div class="acc-body"><p class="say">«La reunión de diagnóstico no tiene coste. Lo que venga después depende del tamaño de la empresa y de lo que salga en el diagnóstico, y eso te lo explica el consultor con datos de tu empresa. Lo primero es ver si tiene sentido.»</p><p>Si insiste en una cifra, no improvisar. <span class="pend">Pendiente de BuzzBlend</span> si el setter puede decir «desde 3.000 euros».</p></div>
+      </details>
+      <details class="acc">
+        <summary>«Lo tengo que hablar con mi socio»</summary>
+        <div class="acc-body"><p class="say">«Tiene todo el sentido. Hagamos una cosa, ¿por qué no lo veis los dos en la reunión? Así lo escucha de primera mano y no tienes que contárselo tú. ¿Os viene bien a los dos el [día]?»</p></div>
+      </details>
+      <details class="acc">
+        <summary>«¿De dónde habéis sacado mi teléfono?»</summary>
+        <div class="acc-body"><p class="say">«De los datos públicos de la empresa. Si prefieres que no os volvamos a llamar, lo anoto ahora mismo y no os molestamos más.»</p><p>Si lo pide, marcar «No contactar» en el CRM ese mismo día.</p></div>
+      </details>
+      <details class="acc">
+        <summary>«¿Qué vendéis exactamente?»</summary>
+        <div class="acc-body"><p class="say">«Primero, un diagnóstico de cómo trabaja la empresa. Si tiene sentido, una auditoría con la hoja de ruta, y después ayudamos a implantarla. Pero eso se decide en la reunión, no por teléfono.»</p></div>
+      </details>
+    </section>
+
+    <section id="faq">
+      <div class="section-tag">11 · Preguntas</div>
+      <h2>Preguntas frecuentes del cliente</h2>
+      <table>
+        <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+        <tbody>
+          <tr><td class="label">¿Quién hace la reunión?</td><td>Un consultor de BuzzBlend con experiencia en procesos y operaciones</td></tr>
+          <tr><td class="label">¿Cuánto dura?</td><td>Unos 40 minutos. Según la conversación, puede alargarse hasta hora y media</td></tr>
+          <tr><td class="label">¿Es por videollamada?</td><td>Sí, por videollamada <span class="pend">Pendiente de confirmar</span></td></tr>
+          <tr><td class="label">¿Me vais a vender algo en la reunión?</td><td>No. En el diagnóstico no se habla de precio. Se ve si tiene sentido trabajar juntos</td></tr>
+          <tr><td class="label">¿Tengo que preparar algo?</td><td>No hace falta. Si quiere, puede pensar qué tarea le gustaría resolver primero</td></tr>
+          <tr><td class="label">¿Os quedáis con nuestros datos?</td><td>No. BuzzBlend defiende que el dato es siempre del cliente</td></tr>
+          <tr><td class="label">¿Trabajáis con mi programa de gestión?</td><td>No se trata de cambiar de programa, sino de revisar cómo se trabaja alrededor de él</td></tr>
+          <tr><td class="label">¿Dónde estáis?</td><td>En la Comunidad Valenciana, y trabajan con empresas de toda España</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="limites">
+      <div class="section-tag">12 · Límites</div>
+      <h2>Qué no decir nunca</h2>
+      <div class="dodont">
+        <div class="box dont">
+          <h4>Nunca</h4>
+          <ul>
+            <li>Dar precios del sprint o de la implantación</li>
+            <li>Prometer ahorros, horas o resultados concretos para su empresa</li>
+            <li>Decir que BuzzBlend está «validado» o «certificado» por la UE</li>
+            <li>Hablar mal de su programa de gestión, de su proveedor o de la competencia</li>
+            <li>Ofrecer referencias de clientes o testimonios</li>
+            <li>Agendar a quien no reconoce ningún dolor, solo para sumar citas</li>
+          </ul>
+        </div>
+        <div class="box do">
+          <h4>Siempre</h4>
+          <ul>
+            <li>Decir que es una llamada en frío y pedir permiso</li>
+            <li>Preguntar más que hablar</li>
+            <li>Contar los casos con los datos de la web y como ejemplo, no como promesa</li>
+            <li>Respetar un no y anotarlo bien</li>
+            <li>Registrar cada intento en el CRM el mismo día</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="cita">
+      <div class="section-tag">13 · Calidad</div>
+      <h2>Criterios de cita válida</h2>
+      <p>Una cita cuenta cuando cumple todo esto. Si falta algo, se trabaja antes de colgar o se deja como seguimiento.</p>
+      <ul class="checklist">
+        <li><span class="box"></span> Empresa B2B dentro del perfil de tamaño y sector</li>
+        <li><span class="box"></span> Ha reconocido al menos un dolor o una señal, anotado en el CRM con sus palabras</li>
+        <li><span class="box"></span> Asiste quien decide, el gerente o el director de operaciones, o lo ha confirmado quien estaba en la llamada</li>
+        <li><span class="box"></span> Día y hora cerrados en la agenda de BuzzBlend, como mucho en los siete días siguientes</li>
+        <li><span class="box"></span> Invitación enviada a su correo</li>
+        <li><span class="box"></span> Sabe que es una reunión de diagnóstico de unos 40 minutos, sin coste, y que no viene a escuchar un precio</li>
+        <li><span class="box"></span> Permiso para el recordatorio por WhatsApp o correo el día antes</li>
+      </ul>
+      <p class="subnote">BuzzBlend puede ajustar estos criterios. <span class="pend">Pendiente de confirmar</span> plazo máximo y si una empresa de menos de 10 empleados cuenta como cita válida.</p>
+    </section>
+
+    <section id="agenda">
+      <div class="section-tag">14 · Agenda</div>
+      <h2>Agendar y confirmar</h2>
+      <p>La cita se cierra en la propia llamada, sobre la agenda real de BuzzBlend. Nunca «ya te llamo para concretar».</p>
+      <table>
+        <thead><tr><th>Paso</th><th>Qué hacer</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Agenda</td><td>Calendly o Google Calendar de BuzzBlend, con los huecos de Nelo y de sus dos closers <span class="pend">Enlace pendiente</span></td></tr>
+          <tr><td class="label">Duración</td><td>Reservar al menos 60 minutos para una reunión de unos 40 <span class="pend">Pendiente de confirmar</span></td></tr>
+          <tr><td class="label">Reparto</td><td>Según la agenda de cada consultor <span class="pend">Pendiente de confirmar</span></td></tr>
+          <tr><td class="label">Invitación</td><td>A su correo, en el momento, con el nombre de la empresa y el de quien decide</td></tr>
+          <tr><td class="label">Nota para el consultor</td><td>Empleados, sector, dolor con sus palabras, quién asiste y qué quiere resolver primero</td></tr>
+          <tr><td class="label">Recordatorio</td><td>El día antes, por WhatsApp o correo, solo si lo ha permitido</td></tr>
+          <tr><td class="label">Si no se presenta</td><td>Llamar a los 10 minutos de la hora y proponer dos huecos nuevos</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="seguimiento">
+      <div class="section-tag">15 · Seguimiento</div>
+      <h2>Secuencia de intentos</h2>
+      <p>Hacer los seguimientos es lo que más maximiza la conversión y lo que más cuesta. Cada empresa tiene hasta seis intentos en dos semanas, siempre en franjas distintas.</p>
+      <table>
+        <thead><tr><th>Intento</th><th>Cuándo</th><th>Cómo</th></tr></thead>
+        <tbody>
+          <tr><td class="label">1</td><td>Día 1</td><td>Llamada en la franja del turno</td></tr>
+          <tr><td class="label">2</td><td>Día 2</td><td>Llamada en la otra parte del día. Si es el turno de mañana, a primera hora; si es el de tarde, a última</td></tr>
+          <tr><td class="label">3</td><td>Día 4</td><td>Llamada. Si hay correo autorizado por la empresa o por recepción, correo de presentación</td></tr>
+          <tr><td class="label">4</td><td>Día 7</td><td>Llamada en una franja nueva</td></tr>
+          <tr><td class="label">5</td><td>Día 10</td><td>Llamada. Si hubo conversación y permiso, mensaje breve por WhatsApp</td></tr>
+          <tr><td class="label">6</td><td>Día 14</td><td>Última llamada. Si no hay respuesta, estado «Sin respuesta» y vuelve a la base en 3 o 4 meses</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>Si ya hubo conversación.</strong> Cuando el contacto dice «llámame la semana que viene» o «mándame un correo», el siguiente intento se fija con día y hora en el CRM antes de colgar, y se cumple a esa hora exacta.</div>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="turnos">
+      <div class="section-tag">16 · Turnos</div>
+      <h2>Turnos y reparto</h2>
+      <div class="grid-2">
+        <div class="card"><div class="pill">Turno de mañana</div><h4>De 9 a 14 h</h4><p>De 9 a 9:30, primeras llamadas, cuando el gerente suele coger el teléfono. De 9:30 a 13:30, bloques de llamadas. De 13:30 a 14, registro en el CRM, correos y preparación del día siguiente.</p></div>
+        <div class="card"><div class="pill">Turno de tarde</div><h4>De 15 a 20 h</h4><p>De 15 a 16, preparación y seguimientos acordados. De 16 a 18:30, bloques de llamadas. De 18:30 a 19:30, llamadas a gerentes que se quedan hasta tarde. De 19:30 a 20, registro en el CRM.</p></div>
+      </div>
+      <h3>Reparto de empresas</h3>
+      <p>Cada setter trabaja solo las empresas que tiene asignadas en el CRM. Los dos setters de este proyecto y el equipo comercial actual de BuzzBlend no llaman a las mismas empresas. Si una empresa ya aparece trabajada por otra persona, no se llama y se avisa.</p>
+      <p class="subnote"><span class="pend">Pendiente de BuzzBlend</span> cómo se reparten las empresas, por sector, por zona o por lista, y cómo se marcan las que ya trabaja su equipo.</p>
+    </section>
+
+    <section id="crm">
+      <div class="section-tag">17 · Registro</div>
+      <h2>CRM y estados</h2>
+      <p>Las empresas, los contactos y los leads están en el CRM propio de BuzzBlend. Cada intento se registra ahí el mismo día, con estos estados <span class="pend">Nombres a ajustar a los del CRM</span>.</p>
+      <table>
+        <thead><tr><th>Estado</th><th>Cuándo</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Nueva</td><td>Asignada al setter, sin llamar</td></tr>
+          <tr><td class="label">En secuencia</td><td>Hay intentos hechos sin hablar todavía con quien decide. Anotar número de intento</td></tr>
+          <tr><td class="label">Decisor localizado</td><td>Tenemos nombre, mejor franja y, si se puede, extensión o correo</td></tr>
+          <tr><td class="label">Seguimiento</td><td>Ha habido conversación y hay día y hora para el siguiente paso</td></tr>
+          <tr><td class="label">Cita agendada</td><td>Cumple los criterios de cita válida</td></tr>
+          <tr><td class="label">Cita celebrada</td><td>La reunión se ha hecho. Lo marca BuzzBlend</td></tr>
+          <tr><td class="label">No encaja</td><td>Fuera de perfil. Anotar el motivo</td></tr>
+          <tr><td class="label">No interesa</td><td>Ha dicho que no. Anotar el motivo. Vuelve a la base en 3 o 4 meses</td></tr>
+          <tr><td class="label">Sin respuesta</td><td>Secuencia completa sin contacto. Vuelve a la base en 3 o 4 meses</td></tr>
+          <tr><td class="label">No contactar</td><td>Ha pedido no ser llamada. No volver a llamar ni escribir</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="kpis">
+      <div class="section-tag">18 · Métricas</div>
+      <h2>Métricas</h2>
+      <p>Lo que cada setter registra cada día. Los objetivos se fijan con BuzzBlend al terminar las dos primeras semanas, con datos reales.</p>
+      <table>
+        <thead><tr><th>Métrica</th><th>Qué se cuenta</th><th>Objetivo</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Llamadas</td><td>Marcaciones hechas en el turno</td><td>Se fija en la semana 2</td></tr>
+          <tr><td class="label">Conversaciones</td><td>Llamadas en las que alguien atiende</td><td>Se fija en la semana 2</td></tr>
+          <tr><td class="label">Conversaciones con decisor</td><td>Con el gerente o el director de operaciones</td><td>Se fija en la semana 2</td></tr>
+          <tr><td class="label">Citas válidas</td><td>Citas que cumplen todos los criterios</td><td>Se fija en la semana 2</td></tr>
+          <tr><td class="label">Asistencia</td><td>Reuniones celebradas sobre agendadas</td><td>Más de 8 de cada 10</td></tr>
+          <tr><td class="label">Citas con decisor presente</td><td>Reuniones celebradas con quien decide en la sala</td><td>Todas</td></tr>
+          <tr><td class="label">Sprints</td><td>Reuniones agendadas por el setter que acaban en sprint</td><td>Seguimiento</td></tr>
+          <tr><td class="label">Motivos de no</td><td>Objeción que decidió cada no</td><td>Seguimiento</td></tr>
+        </tbody>
+      </table>
+      <p class="subnote">BuzzBlend mide hoy reuniones celebradas y ventas. Las métricas de actividad sirven para saber dónde se atasca cada setter y corregirlo pronto.</p>
+    </section>
+
+    <div class="seal-divider"><span class="line"></span>
+      <svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#8E763A" stroke-width="4" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#8E763A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="line right"></span></div>
+
+    <section id="procedimiento">
+      <div class="section-tag">19 · Procedimiento</div>
+      <h2>Procedimiento diario del setter</h2>
+      <div class="phase"><div class="num active">1</div><div class="phase-body"><h4>Abrir el turno</h4><p>Entrar en el CRM, revisar los seguimientos con hora fijada para hoy y las citas de mañana que hay que confirmar. Esos van primero.</p></div></div>
+      <div class="phase"><div class="num active">2</div><div class="phase-body"><h4>Preparar el bloque</h4><p>Elegir 15 o 20 empresas de prioridad A. Por cada una, dos minutos en su web y su LinkedIn para tener sector, tamaño, nombre de quien decide y una señal.</p></div></div>
+      <div class="phase"><div class="num active">3</div><div class="phase-body"><h4>Llamar con la guía abierta</h4><p>Bloques de 50 minutos de llamadas y 10 de registro. Cada llamada termina con un resultado en la guía y en el CRM.</p></div></div>
+      <div class="phase"><div class="num active">4</div><div class="phase-body"><h4>Agendar bien</h4><p>Cada cita, con la invitación enviada y la nota para el consultor en el momento, no al final del día.</p></div></div>
+      <div class="phase"><div class="num active">5</div><div class="phase-body"><h4>Cerrar el turno</h4><p>Registro completo en el CRM, siguientes intentos con fecha, recordatorios del día siguiente enviados y resumen del turno desde la guía.</p></div></div>
+      <div class="phase"><div class="num active">6</div><div class="phase-body"><h4>Revisión semanal</h4><p>Cada viernes, resumen de la semana y repaso de las reuniones celebradas, con el feedback del consultor sobre qué se podría haber hecho mejor en cada cita.</p></div></div>
+      <h3>Antes de colgar cada llamada</h3>
+      <ul class="checklist">
+        <li><span class="box"></span> Me he presentado como BuzzBlend y he pedido permiso</li>
+        <li><span class="box"></span> Sé si encaja por tamaño y sector</li>
+        <li><span class="box"></span> He anotado el dolor con sus palabras</li>
+        <li><span class="box"></span> Sé quién decide y si va a estar en la reunión</li>
+        <li><span class="box"></span> Hay cita cerrada o día y hora del siguiente paso</li>
+        <li><span class="box"></span> Lo he registrado en el CRM</li>
+      </ul>
+    </section>
+
+    <section id="datos">
+      <div class="section-tag">20 · Legalidad</div>
+      <h2>Datos y legalidad</h2>
+      <table>
+        <thead><tr><th>Tema</th><th>Cómo se hace</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Lista Robinson</td><td>BuzzBlend excluye automáticamente las empresas y personas inscritas. Si un número aparece en la base y te dicen que están inscritos, no insistir y marcar «No contactar»</td></tr>
+          <tr><td class="label">No contactar</td><td>Si alguien pide no ser llamado, se anota en el CRM ese mismo día y no se vuelve a llamar ni escribir</td></tr>
+          <tr><td class="label">Grabación</td><td>BuzzBlend graba sus llamadas y lo avisa durante la llamada. Guarda los audios seis meses <span class="pend">Pendiente de confirmar</span> si los setters graban y con qué aviso</td></tr>
+          <tr><td class="label">Correo y WhatsApp</td><td>Solo si la persona lo ha dado o lo ha pedido en la llamada, o es el correo que ha facilitado la empresa para eso. Nunca listas de correos comprados</td></tr>
+          <tr><td class="label">Origen de los datos</td><td>Si preguntan, de los datos públicos de la empresa</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pendiente">
+      <div class="section-tag">21 · Pendiente</div>
+      <h2>Datos pendientes de BuzzBlend</h2>
+      <p>Se están cerrando con BuzzBlend. Hasta entonces, la guía los marca como pendientes y no se prometen.</p>
+      <ul class="checklist">
+        <li><span class="box"></span> Enlace de la agenda, duración que se reserva y reparto de citas entre Nelo y sus closers</li>
+        <li><span class="box"></span> Nombre, correo y teléfono con los que se presentan los setters, y número de WhatsApp</li>
+        <li><span class="box"></span> Acceso al CRM, estados y reparto de empresas para no coincidir con el equipo actual</li>
+        <li><span class="box"></span> Guion actual del CRM y documento de auditoría anonimizado</li>
+        <li><span class="box"></span> Si el setter puede dar un precio de referencia del sprint</li>
+        <li><span class="box"></span> Si los setters atenderán también los leads de los anuncios a partir de enero</li>
+        <li><span class="box"></span> Grabación de las llamadas de los setters</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <div class="ft-grid">
+        <div class="ft-brand"><a class="logo" href="#top"><svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 90,26 90,74 50,96 10,74 10,26" stroke="#C9A84C" stroke-width="3" fill="#060606"/><polygon points="50,16 79,32 79,68 50,84 21,68 21,32" stroke="#8E763A" stroke-width="1.2" fill="none"/><path d="M33 50 L45 62 L69 36" stroke="#C9A84C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-text"><span class="brand-name">CLOSER<span class="search"> SEARCH</span></span><span class="logo-sub">Selección de talento de cierre</span></span></a>
+          <p>Seleccionamos, formamos y dirigimos equipos de cierre para empresas digitales.</p></div>
+        <div><h5>Este informe</h5><a href="#resumen">Resumen ejecutivo</a><a href="#avatar">Cliente ideal</a><a href="#conversacion">Modelo de conversación</a><a href="#procedimiento">Procedimiento</a></div>
+        <div><h5>Herramientas</h5><a href="guia.html" target="_blank" rel="noopener">Guía de llamada</a><a href="#calculadora">Calculadora del embudo</a><a href="#objeciones">Objeciones</a><a href="dudas.html" target="_blank" rel="noopener">Cuestionario de dudas</a></div>
+        <div><h5>Closer Search</h5><span>Closer Search Consulting S.L.</span><span>Barcelona</span><a href="https://www.closersearch.com" target="_blank" rel="noopener">www.closersearch.com</a></div>
+      </div>
+      <div class="ft-bottom">© 2026 Closer Search · Informe operativo interno sobre BuzzBlend</div>
+    </footer>
+</main>
+<script>
+  (function(){
+    var fmt=function(n,d){var p=n.toFixed(d).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return p.join(',');};
+    function v(id){return parseFloat(document.getElementById(id).value)||0;}
+    function calc(){
+      var c=v('c-citas'),a=v('c-asis')/100,k=v('c-conv')/100,p=v('c-precio'),im=v('c-impl');
+      var cel=c*a, spr=cel*k, cap=spr/7*100, need=(a>0&&k>0)?Math.ceil(7/(a*k)):0;
+      document.getElementById('r-cel').textContent=fmt(cel,1);
+      document.getElementById('r-spr').textContent=fmt(spr,1);
+      document.getElementById('r-fac').textContent=fmt(spr*p,0)+' €';
+      document.getElementById('r-imp').textContent=fmt(spr*im,0)+' €';
+      document.getElementById('r-cap').textContent=fmt(cap,0)+' %';
+      document.getElementById('r-need').textContent=need?need+' citas':'—';
+      document.getElementById('r-note').textContent=(cap>100?'Por encima de la capacidad de BuzzBlend. Habría que hablar con ellos antes de agendar más. ':'')+'La implantación posible supone que todos los sprints siguen con la implantación, como dice BuzzBlend que ocurre hoy. Son referencias del negocio, no objetivos ni promesas.';
+    }
+    ['c-citas','c-asis','c-conv','c-precio','c-impl'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+    calc();
+  })();
+</script>
+
+<script>
+/* Justificado sin distorsión: si en algún párrafo una línea quedaría demasiado estirada, ese párrafo se alinea a la izquierda */
+(function(){
+  var SEL='main p, main li, main tbody td:not(.label), .say';
+  var MAX_SLACK=0.14;
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      if(getComputedStyle(el).textAlign!=='justify' && !el.dataset.just) return;
+      el.dataset.just='1';
+      el.style.textAlign='left';
+      var cs=getComputedStyle(el);
+      var inner=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+      if(inner<=0) return;
+      var r=document.createRange(); r.selectNodeContents(el);
+      var rects=[].slice.call(r.getClientRects()).filter(function(x){return x.width>0;});
+      var lines={};
+      rects.forEach(function(x){var k=Math.round(x.top/4); if(!lines[k]) lines[k]={l:x.left,r:x.right}; else {lines[k].l=Math.min(lines[k].l,x.left); lines[k].r=Math.max(lines[k].r,x.right);} });
+      var keys=Object.keys(lines).map(Number).sort(function(a,b){return a-b;});
+      if(keys.length<2){ el.style.textAlign='justify'; return; }
+      var bad=false;
+      for(var i=0;i<keys.length-1;i++){
+        var w=lines[keys[i]].r-lines[keys[i]].l;
+        if((inner-w)/inner>MAX_SLACK){ bad=true; break; }
+      }
+      el.style.textAlign=bad?'left':'justify';
+    });
+  }
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fix,120);});
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fix); else window.addEventListener('load',fix);
+  fix();
+})();
+</script>
+</body>
+</html>
