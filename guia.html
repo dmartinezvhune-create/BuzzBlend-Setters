@@ -324,7 +324,7 @@
       </ul></div></details>
       <details class="msec"><summary>6 · Reglas que no se saltan</summary><div><ul>
         <li>Te presentas siempre como BuzzBlend y dices que es una llamada en frío.</li>
-        <li>No das precios. El objetivo es la reunión de diagnóstico con quien decide.</li>
+        <li>No das precios. Solo si el decisor insiste antes de agendar, dices «auditorías desde 3.000 €». El objetivo es la reunión de diagnóstico con quien decide.</li>
         <li>Nada de «validado por la UE». La metodología se basa en los criterios de la Unión Europea.</li>
         <li>Correo o WhatsApp solo con permiso de la persona.</li>
         <li>Quien pide no ser llamado se marca «No contactar» ese mismo día.</li>
@@ -527,7 +527,7 @@
 //  Guía de llamada · BuzzBlend · Setters B2B · Closer Search
 // =====================================================================
 const P = 'bbs_';
-const AGENDA = ''; // Enlace de Calendly o Google Calendar de BuzzBlend, pendiente
+const AGENDA = 'https://calendar.google.com/calendar/u/0?cid=YnV6emJsZW5kLm1rdEBnbWFpbC5jb20'; // Google Calendar de BuzzBlend en modo libre u ocupado
 const FIRMA_EMAIL = ''; // Correo con el que firman los setters, pendiente
 
 function lsGet(k, d){ try{ const v = localStorage.getItem(P+k); return v===null ? d : v; }catch(e){ return d; } }
@@ -804,10 +804,15 @@ const FLOW = {
     {t:'Le encaja', n:'cualifica', c:'win'},
     {t:'No le interesa', n:'fin_nointeresa'}
   ]},
-  obj_precio:{tag:'«¿Cuánto cuesta?»', say:'La reunión de diagnóstico no tiene coste. Lo que venga después depende del tamaño de la empresa y de lo que salga en el diagnóstico, y eso te lo explica [consultor] con datos de tu empresa. Lo primero es ver si tiene sentido.', note:'No des cifras. Pendiente de BuzzBlend si el setter puede decir «desde 3.000 euros».', opts:[
+  obj_precio:{tag:'«¿Cuánto cuesta?»', say:'La reunión de diagnóstico no tiene coste. Lo que venga después depende del tamaño de la empresa y de lo que salga en el diagnóstico, y eso te lo explica [consultor] con datos de tu empresa. Lo primero es ver si tiene sentido.', note:'No des cifras de entrada. Solo si insiste, pasa a la respuesta con el precio de referencia.', opts:[
     {t:'Acepta la reunión', n:'agendar', c:'win'},
-    {t:'Insiste en saber el precio', n:'fin_recall', c:'warn'},
+    {t:'Insiste en saber el precio', n:'obj_preciodesde', c:'warn'},
     {t:'Le parece caro sin saberlo', n:'fin_nointeresa'}
+  ]},
+  obj_preciodesde:{tag:'Insiste en el precio', say:'Para que te hagas una idea, las auditorías empiezan desde 3.000 €. Pero depende de vuestro tamaño y de lo que salga en el diagnóstico, por eso primero lo vemos en la reunión, que no tiene coste. ¿Te va mejor [dia] por la mañana o por la tarde?', note:'Es la única cifra autorizada por BuzzBlend y solo cuando el decisor insiste antes de agendar. No des más tramos ni descuentos.', opts:[
+    {t:'Acepta la reunión', n:'agendar', c:'win'},
+    {t:'Prefiere pensarlo', n:'fin_recall', c:'warn'},
+    {t:'Le parece caro', n:'fin_nointeresa'}
   ]},
   obj_socio:{tag:'«Lo tengo que hablar con mi socio»', say:'Tiene todo el sentido. ¿Por qué no lo veis los dos en la reunión? Así lo escucha de primera mano y no tienes que contárselo tú. ¿Os viene bien a los dos [dia]?', note:'Respuesta en línea con BuzzBlend, que pide siempre que esté el decisor.', opts:[
     {t:'Aceptan los dos', n:'agendar', c:'win'},
@@ -852,8 +857,9 @@ const FLOW = {
     {t:'Acepta', n:'agendar', c:'win'},
     {t:'No', n:'fin_nointeresa'}
   ]},
-  obj_precioescrito:{tag:'«Mándame el precio por escrito»', say:'Me encantaría, pero no lo hay hasta que veamos vuestra empresa. Depende del tamaño y de lo que salga en el diagnóstico. Por eso lo primero es esa reunión de 40 minutos, sin coste. Después, [consultor] te dice si tiene sentido y cuánto costaría.', note:'No improvises cifras.', opts:[
+  obj_precioescrito:{tag:'«Mándame el precio por escrito»', say:'Me encantaría, pero no lo hay hasta que veamos vuestra empresa. Depende del tamaño y de lo que salga en el diagnóstico. Por eso lo primero es esa reunión de 40 minutos, sin coste. Después, [consultor] te dice si tiene sentido y cuánto costaría.', note:'Si insiste en una cifra, usa solo el precio de referencia autorizado.', opts:[
     {t:'Acepta la reunión', n:'agendar', c:'win'},
+    {t:'Insiste en una cifra', n:'obj_preciodesde', c:'warn'},
     {t:'Quiere información por correo', n:'obj_correo', c:'warn'},
     {t:'No', n:'fin_nointeresa'}
   ]},
