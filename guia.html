@@ -323,10 +323,10 @@
         <li>Cada viernes, descarga tu copia en <b>Fichas y copia</b>.</li>
       </ul></div></details>
       <details class="msec"><summary>6 · Reglas que no se saltan</summary><div><ul>
-        <li>Te presentas siempre como BuzzBlend y dices que es una llamada en frío.</li>
+        <li>Te presentas con tu nombre real en nombre de BuzzBlend, dices que es una llamada en frío y avisas de que la línea se graba por calidad.</li>
         <li>No das precios. Solo si el decisor insiste antes de agendar, dices «auditorías desde 3.000 €». El objetivo es la reunión de diagnóstico con quien decide.</li>
         <li>Nada de «validado por la UE». La metodología se basa en los criterios de la Unión Europea.</li>
-        <li>Correo o WhatsApp solo con permiso de la persona.</li>
+        <li>Correo solo si la persona te lo ha dado. No mandas WhatsApp a mano, marcas el permiso en la Ficha y en el CRM y el recordatorio sale solo.</li>
         <li>Quien pide no ser llamado se marca «No contactar» ese mismo día.</li>
         <li>Llamas solo desde la línea comercial de BuzzBlend, con prefijo 400, nunca desde tu móvil personal.</li>
         <li>Ninguna llamada termina sin cita, sin día y hora del siguiente paso o sin un no con su motivo.</li>
@@ -345,7 +345,7 @@
       <div><label>Empresa</label><input type="text" data-f="empresa"></div>
       <div><label>Sector</label><select data-f="sector"><option value="">Elegir...</option><option>Industria ligera</option><option>Mantenimiento industrial</option><option>Logística</option><option>Venta mayorista</option><option>Otro sector B2B</option></select></div>
       <div><label>Empleados (aprox.)</label><input type="number" min="0" data-f="empleados" placeholder="ej. 25"></div>
-      <div><label>Prioridad</label><select data-f="prioridad"><option value="">Elegir...</option><option>A</option><option>B</option><option>C</option></select></div>
+      <div><label>Prioridad</label><select data-f="prioridad"><option value="">Elegir...</option><option>A</option><option>B</option></select></div>
       <div><label>Provincia</label><input type="text" data-f="provincia"></div>
       <div><label>Web</label><input type="text" data-f="web" placeholder="ej. empresa.es"></div>
       <div><label>Teléfono de la empresa</label><input type="tel" data-f="telefono"></div>
@@ -356,7 +356,7 @@
       <div><label>Con quién has hablado</label><select data-f="hablado"><option value="">Elegir...</option><option>Quien decide</option><option>Recepción</option><option>Otra persona del equipo</option><option>Nadie todavía</option></select></div>
       <div><label>Correo (solo si lo ha dado)</label><input type="email" data-f="email"></div>
       <div><label>Móvil (solo si lo ha dado)</label><input type="tel" data-f="movil"></div>
-      <div><label>Permiso para WhatsApp</label><select data-f="permisoWA"><option value="">Elegir...</option><option>Sí</option><option>No</option></select></div>
+      <div><label>Permiso para el recordatorio por WhatsApp</label><select data-f="permisoWA"><option value="">Elegir...</option><option>Sí</option><option>No</option></select></div>
       <div><label>Estado</label><select data-f="estado"><option value="">Elegir...</option><option>Nueva</option><option>En secuencia</option><option>Decisor localizado</option><option>Seguimiento</option><option>Cita agendada</option><option>No encaja</option><option>No interesa</option><option>Sin respuesta</option><option>No contactar</option></select></div>
       <div class="full"><label>Señal para abrir la llamada</label><input type="text" data-f="senal" placeholder="ej. he visto que estáis buscando otra vez a alguien para administración"></div>
       <div class="full"><label>Dolor, con sus palabras</label><textarea rows="2" data-f="dolor"></textarea></div>
@@ -415,7 +415,7 @@
       <div class="schedule-row">
         <div><label>Día de la reunión</label><input type="date" data-f="citaFecha"></div>
         <div><label>Hora</label><input type="time" data-f="citaHora"></div>
-        <div><label>Consultor</label><select data-f="consultor"><option value="">Elegir...</option><option>Nelo</option><option>Consultor de BuzzBlend</option></select></div>
+        <div><label>Consultor</label><select data-f="consultor"><option value="">Lo asigna BuzzBlend</option><option>Nelo</option></select></div>
       </div>
       <div id="agenda-link" style="margin-top:12px;"></div>
     </div>
@@ -448,7 +448,7 @@
       <tr><td class="label">2</td><td>Día 2</td><td>Llamada en la otra parte del día</td></tr>
       <tr><td class="label">3</td><td>Día 4</td><td>Llamada y, si hay correo autorizado, correo de presentación</td></tr>
       <tr><td class="label">4</td><td>Día 7</td><td>Llamada en una franja nueva</td></tr>
-      <tr><td class="label">5</td><td>Día 10</td><td>Llamada y, si hubo conversación y permiso, WhatsApp breve</td></tr>
+      <tr><td class="label">5</td><td>Día 10</td><td>Llamada y, si hubo conversación y dio su correo, correo breve</td></tr>
       <tr><td class="label">6</td><td>Día 14</td><td>Última llamada. Después, «Sin respuesta» y vuelve a la base en 3 o 4 meses</td></tr>
     </tbody></table>
     <h3>Mis seguimientos</h3>
@@ -696,7 +696,7 @@ const FLOW = {
     {t:'No está, me da franja o contacto', n:'fin_localizado', c:'win'},
     {t:'No me da nada', n:'fin_recepcion'}
   ]},
-  apertura:{tag:'Apertura con permiso', say:'Hola, [decisorPila], soy [setter], de BuzzBlend. Te llamo en frío, así que te robo 30 segundos y me dices si tiene sentido seguir, ¿vale?', note:'Después de la pregunta, calla y espera. Decir que es en frío baja la guardia.', opts:[
+  apertura:{tag:'Apertura con permiso', say:'Hola, [decisorPila], soy [setter], de BuzzBlend. Te llamo en frío desde una línea grabada por calidad, así que te robo 30 segundos y me dices si tiene sentido seguir, ¿vale?', note:'El aviso de que la línea se graba es obligatorio, no lo quites. Después de la pregunta, calla y espera. Decir que es en frío baja la guardia.', opts:[
     {t:'Vale, dime', n:'gancho', c:'win'},
     {t:'Estoy liado, dímelo rápido', n:'obj_liado', c:'obj'},
     {t:'No me interesa', n:'obj_nointeresa', c:'obj'},
@@ -738,11 +738,11 @@ const FLOW = {
     {t:'Aceptan', n:'agendar', c:'win'},
     {t:'Primero lo tiene que hablar', n:'obj_socio', c:'obj'}
   ]},
-  solucion:{tag:'Viene con la solución', say:'Te entiendo. Nosotros siempre empezamos por el diagnóstico, porque cuando se salta, el proyecto acaba costando más de lo previsto. Si quieres, lo vemos 40 minutos y decides con datos.', note:'BuzzBlend no trabaja proyectos que se saltan la auditoría. Si insiste en ir directo a la herramienta, no se agenda.', opts:[
+  solucion:{tag:'Viene con la solución', say:'Te entiendo. Nosotros siempre empezamos por el diagnóstico, porque cuando se salta, el proyecto acaba costando más de lo previsto. Si quieres, lo vemos 45 minutos y decides con datos.', note:'BuzzBlend no trabaja proyectos que se saltan la auditoría. Si insiste en ir directo a la herramienta, no se agenda.', opts:[
     {t:'Acepta empezar por el diagnóstico', n:'propuesta', c:'win'},
     {t:'Insiste en saltarse el diagnóstico', n:'fin_noencaja'}
   ]},
-  propuesta:{tag:'Proponer la reunión', say:'[dolorfrase]Te propongo una cosa. Una reunión de diagnóstico de unos 40 minutos con [consultor], sin coste, en la que vemos dónde se os va el tiempo y si tiene sentido trabajar juntos. Si no lo tiene, te lo decimos. ¿Te va mejor [dia] por la mañana o por la tarde?', note:'Resume su dolor con sus palabras antes de proponer (sale solo si lo has anotado en la Ficha). Ofrece siempre dos opciones concretas en los próximos siete días. Ten la agenda de BuzzBlend abierta.', opts:[
+  propuesta:{tag:'Proponer la reunión', say:'[dolorfrase]Te propongo una cosa. Una reunión de diagnóstico de unos 45 minutos con [consultor], sin coste, en la que vemos dónde se os va el tiempo y si tiene sentido trabajar juntos. Si no lo tiene, te lo decimos. ¿Te va mejor [dia] por la mañana o por la tarde?', note:'Resume su dolor con sus palabras antes de proponer (sale solo si lo has anotado en la Ficha). Ofrece siempre dos opciones concretas en los próximos siete días. Ten abierta la agenda del CRM de BuzzBlend.', opts:[
     {t:'Acepta', n:'agendar', c:'win'},
     {t:'Lo tengo que hablar con mi socio', n:'obj_socio', c:'obj'},
     {t:'Mándame información primero', n:'obj_correo', c:'obj'},
@@ -753,14 +753,14 @@ const FLOW = {
     {t:'No tenemos presupuesto', n:'obj_presupuesto', c:'obj'},
     {t:'Mándame el precio por escrito', n:'obj_precioescrito', c:'obj'}
   ]},
-  agendar:{tag:'Cerrar la cita', say:'Perfecto, te lo dejo reservado [dia] a las [hora]. ¿A qué correo te envío la invitación? Te la mando ahora mismo, ¿te ha llegado? ¿Te parece bien que el día antes te mande un recordatorio por WhatsApp a este número? Y para que [consultor] llegue preparado, ¿qué es lo primero que te gustaría resolver?', note:'Envía la invitación con la persona todavía al teléfono. Completa la lista de la pestaña Agendar la cita antes de colgar.', opts:[
+  agendar:{tag:'Cerrar la cita', say:'Perfecto, te lo dejo reservado [dia] a las [hora]. ¿A qué correo te envío la invitación? Te la mando ahora mismo, ¿te ha llegado? ¿Te parece bien que el día antes te llegue un recordatorio por WhatsApp a este número? Y para que [consultor] llegue preparado, ¿qué es lo primero que te gustaría resolver?', note:'Reserva el hueco en el CRM con la persona todavía al teléfono, así sale la invitación. Si acepta el recordatorio, márcalo en el CRM. Completa la lista de Agendar la cita antes de colgar.', opts:[
     {t:'Invitación enviada y recibida', n:'anclaje', c:'win'}
   ]},
   anclaje:{tag:'Anclar la cita', say:'Una última cosa. ¿Hay algo que pueda impedir que estés ese día, un viaje, una entrega, un cierre de mes?', note:'Destapa los plantones antes de que ocurran. Si menciona algo, cambia la hora ahora.', opts:[
     {t:'Nada, sigue en pie', n:'resumen', c:'win'},
     {t:'Hay riesgo, cambiamos la hora', n:'agendar', c:'warn'}
   ]},
-  resumen:{tag:'Resumen final', say:'Entonces quedamos así, [dia] a las [hora], unos 40 minutos con [consultor] para ver [resolver]. Te llega la invitación y el día antes te escribo para recordártelo. ¡Gracias, [decisorPila]!', note:'Repite día, hora, con quién y para qué. Después, registra la llamada y completa Agendar la cita.', opts:[
+  resumen:{tag:'Resumen final', say:'Entonces quedamos así, [dia] a las [hora], unos 45 minutos con [consultor] para ver [resolver]. Te llega la invitación y el día antes te llega un recordatorio. ¡Gracias, [decisorPila]!', note:'Repite día, hora, con quién y para qué. Después, registra la llamada y completa Agendar la cita.', opts:[
     {t:'Cita cerrada y anclada', n:'fin_cita', c:'win'}
   ]},
   obj_liado:{tag:'«Estoy liado, dímelo rápido»', say:'Vale, en 20 segundos. Ayudamos a empresas de [sector] a ver qué tareas dependen de una sola persona o se hacen a mano. ¿Os pasa algo así?', note:'Respuesta de BuzzBlend. Te da 20 segundos, aprovéchalos con una pregunta.', opts:[
@@ -768,7 +768,7 @@ const FLOW = {
     {t:'Ahora no, llámame en otro momento', n:'fin_recall', c:'warn'},
     {t:'No', n:'obj_nointeresa', c:'obj'}
   ]},
-  propuesta_corta:{tag:'Propuesta corta', say:'¿Te parece que lo veamos con calma 40 minutos [dia]?', note:'', opts:[
+  propuesta_corta:{tag:'Propuesta corta', say:'¿Te parece que lo veamos con calma 45 minutos [dia]?', note:'', opts:[
     {t:'Acepta', n:'agendar', c:'win'},
     {t:'Pone otra objeción', n:'propuesta', c:'warn'}
   ]},
@@ -786,11 +786,11 @@ const FLOW = {
     {t:'Reconoce el riesgo', n:'propuesta', c:'win'},
     {t:'No lo ve', n:'fin_nointeresa'}
   ]},
-  obj_proveedor:{tag:'«Ya nos lo lleva alguien»', say:'Genial, entonces ya sabes de lo que hablo. El diagnóstico no sustituye a nadie, es una segunda mirada de cómo trabaja la empresa por dentro. Muchas veces sirve para que vuestro proveedor tenga una hoja de ruta más clara. ¿Lo vemos 40 minutos?', note:'Nunca hablar mal de su proveedor.', opts:[
+  obj_proveedor:{tag:'«Ya nos lo lleva alguien»', say:'Genial, entonces ya sabes de lo que hablo. El diagnóstico no sustituye a nadie, es una segunda mirada de cómo trabaja la empresa por dentro. Muchas veces sirve para que vuestro proveedor tenga una hoja de ruta más clara. ¿Lo vemos 45 minutos?', note:'Nunca hablar mal de su proveedor.', opts:[
     {t:'Acepta', n:'agendar', c:'win'},
     {t:'No lo necesita', n:'fin_nointeresa'}
   ]},
-  obj_tiempo:{tag:'«No tengo tiempo»', say:'Precisamente por eso te llamo. Las empresas que no tienen tiempo suelen ser las que más horas pierden en tareas que se pueden ordenar. Son 40 minutos y te los adaptamos. ¿Mejor a primera hora o a última?', note:'', opts:[
+  obj_tiempo:{tag:'«No tengo tiempo»', say:'Precisamente por eso te llamo. Las empresas que no tienen tiempo suelen ser las que más horas pierden en tareas que se pueden ordenar. Son 45 minutos y te los adaptamos. ¿Mejor a primera hora o a última?', note:'', opts:[
     {t:'Acepta', n:'agendar', c:'win'},
     {t:'Pide que le llame más adelante', n:'fin_recall', c:'warn'},
     {t:'No', n:'fin_nointeresa'}
@@ -857,7 +857,7 @@ const FLOW = {
     {t:'Acepta', n:'agendar', c:'win'},
     {t:'No', n:'fin_nointeresa'}
   ]},
-  obj_precioescrito:{tag:'«Mándame el precio por escrito»', say:'Me encantaría, pero no lo hay hasta que veamos vuestra empresa. Depende del tamaño y de lo que salga en el diagnóstico. Por eso lo primero es esa reunión de 40 minutos, sin coste. Después, [consultor] te dice si tiene sentido y cuánto costaría.', note:'Si insiste en una cifra, usa solo el precio de referencia autorizado.', opts:[
+  obj_precioescrito:{tag:'«Mándame el precio por escrito»', say:'Me encantaría, pero no lo hay hasta que veamos vuestra empresa. Depende del tamaño y de lo que salga en el diagnóstico. Por eso lo primero es esa reunión de 45 minutos, sin coste. Después, [consultor] te dice si tiene sentido y cuánto costaría.', note:'Si insiste en una cifra, usa solo el precio de referencia autorizado.', opts:[
     {t:'Acepta la reunión', n:'agendar', c:'win'},
     {t:'Insiste en una cifra', n:'obj_preciodesde', c:'warn'},
     {t:'Quiere información por correo', n:'obj_correo', c:'warn'},
@@ -958,21 +958,21 @@ function renderObjList(){
 // ---------- Agendar ----------
 function renderAgendar(){
   const al=document.getElementById('agenda-link');
-  al.innerHTML = AGENDA ? '<a class="btn" href="'+AGENDA+'" target="_blank" rel="noopener">Abrir la agenda de BuzzBlend</a>' : '<span class="pv-badge">Enlace de la agenda de BuzzBlend pendiente</span>';
+  al.innerHTML = '<p class="flow-note" style="margin:0 0 10px;">La cita se reserva desde el CRM de BuzzBlend, que bloquea el hueco en su Google Calendar y envía la invitación al momento. Duración oficial, 45 minutos. El closer lo asigna BuzzBlend.</p>'+(AGENDA ? '<a class="btn ghost" href="'+AGENDA+'" target="_blank" rel="noopener">Ver los huecos libres</a>' : '');
   const items=[
     ['Empresa B2B del perfil de tamaño y sector', !!(F.sector && F.empleados)],
     ['Dolor anotado con sus palabras', !!(F.dolor||'').trim()],
     ['Asiste quien decide', !!(F.asisten||'').trim() || F.hablado==='Quien decide'],
-    ['Día y hora cerrados en la agenda', !!(F.citaFecha && F.citaHora)],
+    ['Día y hora reservados en el CRM', !!(F.citaFecha && F.citaHora)],
     ['Correo para la invitación', !!(F.email||'').trim()],
-    ['Permiso para el recordatorio', F.permisoWA==='Sí' || !!(F.email||'').trim()],
-    ['Sabe que son unos 40 minutos, sin coste y sin precio', null],
+    ['Permiso para el recordatorio marcado en el CRM', F.permisoWA==='Sí'],
+    ['Sabe que son unos 45 minutos, sin coste y sin precio', null],
     ['Qué quiere resolver primero', !!(F.resolver||'').trim()],
     ['Invitación enviada y recibida con la persona al teléfono', null],
     ['Preguntado qué podría impedirle estar', null]
   ];
   document.getElementById('cita-check').innerHTML=items.map(it=>'<li><span class="box" style="'+(it[1]?'background:var(--gold);border-color:var(--gold);':'')+'"></span> '+esc(it[0])+(it[1]===false?' <span style="color:var(--red);font-size:.78rem;">· falta en la Ficha</span>':'')+'</li>').join('');
-  document.getElementById('cita-say').textContent=fill('Perfecto, te lo dejo reservado [dia] a las [hora]. ¿A qué correo te envío la invitación? Te la mando ahora mismo, ¿te ha llegado? ¿Te parece bien que el día antes te mande un recordatorio por WhatsApp a este número? Y para que [consultor] llegue preparado, ¿qué es lo primero que te gustaría resolver? Una última cosa, ¿hay algo que pueda impedir que estés ese día?');
+  document.getElementById('cita-say').textContent=fill('Perfecto, te lo dejo reservado [dia] a las [hora]. ¿A qué correo te envío la invitación? Te la mando ahora mismo, ¿te ha llegado? ¿Te parece bien que el día antes te llegue un recordatorio por WhatsApp a este número? Y para que [consultor] llegue preparado, ¿qué es lo primero que te gustaría resolver? Una última cosa, ¿hay algo que pueda impedir que estés ese día?');
   document.getElementById('cita-nota').textContent=notaConsultor();
   const conf=msgConfirmacion();
   document.getElementById('cita-conf').textContent=conf.body;
@@ -994,22 +994,20 @@ function notaConsultor(){
 // ---------- Mensajes ----------
 function firma(){ return (S.setter||'[tu nombre]')+'\nBuzzBlend'+(FIRMA_EMAIL?'\n'+FIRMA_EMAIL:''); }
 function msgConfirmacion(){
-  return {subject:'Reunión de diagnóstico con BuzzBlend · '+(F.empresa||''), body:fill('Hola, [decisorPila]. Gracias por tu tiempo. Te confirmo la reunión de diagnóstico con [consultor] el [dia] a las [hora], de unos 40 minutos y sin coste. Te llega ahora la invitación al correo.\n\nVeremos [resolver] y dónde se os va más tiempo en [empresa].\n\nUn saludo,\n')+firma()};
+  return {subject:'Reunión de diagnóstico con BuzzBlend · '+(F.empresa||''), body:fill('Hola, [decisorPila]. Gracias por tu tiempo. Te confirmo la reunión de diagnóstico con [consultor] el [dia] a las [hora], de unos 45 minutos y sin coste. Te llega ahora la invitación al correo.\n\nVeremos [resolver] y dónde se os va más tiempo en [empresa].\n\nUn saludo,\n')+firma()};
 }
 function MSGS(){ return [
-  {id:'presenta', t:'Correo de presentación, tras «mándame un correo»', subject:'Lo que hablamos por teléfono · BuzzBlend', body:fill('Hola, [decisorPila].\n\nComo te comentaba, en BuzzBlend ayudamos a empresas de [sector] a ver qué tareas dependen de una sola persona, se hacen a mano o viven fuera del programa de gestión, y a ordenarlas antes de gastar en más herramientas.\n\nEmpezamos siempre por una reunión de diagnóstico de unos 40 minutos, sin coste. Si no tiene sentido trabajar juntos, te lo decimos.\n\nAlgunos ejemplos de lo que hacemos están en buzzblend.es, como los casos de RevSuite y Grupo SICO.\n\nTe llamo en un par de días para ver qué te ha parecido.\n\nUn saludo,\n')+firma()},
-  {id:'recep', t:'Correo pedido por recepción', subject:'Para '+((F.decisor||'').trim()||'la gerencia')+' · BuzzBlend', body:fill('Hola, [decisorPila].\n\nSoy [setter], de BuzzBlend. Te he llamado hoy y me han indicado que te escriba.\n\nTrabajamos con empresas de [sector] para revisar cómo se organizan sus procesos de administración y operaciones. Me gustaría proponerte una reunión de diagnóstico de unos 40 minutos, sin coste.\n\nTe llamo en un par de días. Si prefieres, respóndeme con el mejor día y hora.\n\nUn saludo,\n')+firma()},
+  {id:'presenta', t:'Correo de presentación, tras «mándame un correo»', subject:'Lo que hablamos por teléfono · BuzzBlend', body:fill('Hola, [decisorPila].\n\nComo te comentaba, en BuzzBlend ayudamos a empresas de [sector] a ver qué tareas dependen de una sola persona, se hacen a mano o viven fuera del programa de gestión, y a ordenarlas antes de gastar en más herramientas.\n\nEmpezamos siempre por una reunión de diagnóstico de unos 45 minutos, sin coste. Si no tiene sentido trabajar juntos, te lo decimos.\n\nAlgunos ejemplos de lo que hacemos están en buzzblend.es, como los casos de RevSuite y Grupo SICO.\n\nTe llamo en un par de días para ver qué te ha parecido.\n\nUn saludo,\n')+firma()},
+  {id:'recep', t:'Correo pedido por recepción', subject:'Para '+((F.decisor||'').trim()||'la gerencia')+' · BuzzBlend', body:fill('Hola, [decisorPila].\n\nSoy [setter], de BuzzBlend. Te he llamado hoy y me han indicado que te escriba.\n\nTrabajamos con empresas de [sector] para revisar cómo se organizan sus procesos de administración y operaciones. Me gustaría proponerte una reunión de diagnóstico de unos 45 minutos, sin coste.\n\nTe llamo en un par de días. Si prefieres, respóndeme con el mejor día y hora.\n\nUn saludo,\n')+firma()},
   msgConfirmacion(),
-  {id:'recuerda', t:'Recordatorio el día antes', subject:'Mañana, reunión de diagnóstico con BuzzBlend', body:fill('Hola, [decisorPila]. Te recuerdo que mañana, [dia], a las [hora] tienes la reunión de diagnóstico con [consultor] para ver [resolver]. ¿Sigue bien a esa hora? Si te ha surgido algo, dímelo y la movemos. Un saludo, [setter], de BuzzBlend.')},
-  {id:'buzon3', t:'Correo tras el tercer buzón de voz (solo con correo autorizado)', subject:'Te he llamado · BuzzBlend', body:fill('Hola, [decisorPila].\n\nSoy [setter], de BuzzBlend. Te he intentado llamar estos días sin suerte.\n\nTrabajamos con empresas de [sector] de vuestro tamaño para ver qué tareas dependen de una sola persona o se hacen a mano. Me gustaría proponerte una reunión de diagnóstico de unos 40 minutos, sin coste.\n\nTe vuelvo a llamar el [día] por la [mañana o tarde]. Si te va mejor otro momento, respóndeme con el día y la hora.\n\nUn saludo,\n')+firma()},
+  {id:'buzon3', t:'Correo tras el tercer buzón de voz (solo con correo autorizado)', subject:'Te he llamado · BuzzBlend', body:fill('Hola, [decisorPila].\n\nSoy [setter], de BuzzBlend. Te he intentado llamar estos días sin suerte.\n\nTrabajamos con empresas de [sector] de vuestro tamaño para ver qué tareas dependen de una sola persona o se hacen a mano. Me gustaría proponerte una reunión de diagnóstico de unos 45 minutos, sin coste.\n\nTe vuelvo a llamar el [día] por la [mañana o tarde]. Si te va mejor otro momento, respóndeme con el día y la hora.\n\nUn saludo,\n')+firma()},
   {id:'noshow', t:'Si no se presenta', subject:'Te esperábamos en la reunión · BuzzBlend', body:fill('Hola, [decisorPila]. Te esperábamos hoy en la reunión de diagnóstico. Me imagino que se ha complicado el día. ¿Te va bien que la movamos al [día nuevo] o al [otro día]? Un saludo, [setter], de BuzzBlend.')}
 ].map((m,i)=>{ if(!m.t) m.t='Confirmación de la cita, al momento'; if(!m.id) m.id='conf2'; return m; }); }
 function sendBtns(m, id){
   const tel=(F.movil||'').replace(/\D/g,''); const telWA=tel? (tel.length===9?'34'+tel:tel):'';
   let h='<button class="btn ghost" onclick="copyText(\''+id+'\')">Copiar</button>';
-  if(telWA && F.permisoWA==='Sí') h+='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+telWA+'?text='+encodeURIComponent(m.body)+'">WhatsApp</a>';
   if((F.email||'').trim()) h+='<a class="btn mail" href="mailto:'+encodeURIComponent(F.email.trim())+'?subject='+encodeURIComponent(m.subject||'')+'&body='+encodeURIComponent(m.body)+'">Correo</a>';
-  if(!(telWA && F.permisoWA==='Sí') && !(F.email||'').trim()) h+='<span class="flow-note" style="margin:0;align-self:center;">Sin correo ni WhatsApp autorizado en la Ficha</span>';
+  if(!(F.email||'').trim()) h+='<span class="flow-note" style="margin:0;align-self:center;">Sin correo en la Ficha. Los WhatsApp no se mandan a mano</span>';
   return h;
 }
 let MSGCACHE={};
